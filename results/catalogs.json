@@ -1,0 +1,52 @@
+{
+  "human": {
+    "proteins": 20315,
+    "candidates": 205920101,
+    "blocked": 419354,
+    "positives": 70580,
+    "queries": 11133,
+    "positives_before_exclusion": 72604,
+    "positives_excluded": 2024,
+    "fasta_sha256": "64aff827cc2d59e7d411bbd28d79f0f96ae0e6bf44338ef38fc31bddeecf267c",
+    "blocked_sha256": "18816dc247f5b7091c99691b9a4f3bd6515d26e0864a735703842ea1957bc57d",
+    "pairs_sha256": "d75924d77cf346d7e66fd10619a490092fa31ba5feeaf5d41b2290d66d907ecb",
+    "entity_new": {
+      "proteins": 3152,
+      "candidates": 4965976,
+      "positives": 517,
+      "queries": 418
+    },
+    "sequence_distant": {
+      "proteins": 2038,
+      "candidates": 2075703,
+      "positives": 129,
+      "queries": 145
+    },
+    "distant_sha256": "d2a0b14825c08f4246d1acdd07c71bdc653898115f09d5a626aea6a56c800f63",
+    "endpoints_sha256": "7feb2926dbbb717f34ed95b193a35d43228e2ea15a231e802c475a2806f1c747"
+  },
+  "yeast": {
+    "proteins": 6630,
+    "candidates": 21975135,
+    "blocked": 0,
+    "positives": 11288,
+    "queries": 3946,
+    "positives_before_exclusion": 11288,
+    "positives_excluded": 0,
+    "fasta_sha256": "a087ef804b592ff72801b749570319ec06bc4041882346c951d95ad856af99cd",
+    "blocked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pairs_sha256": "e98fd17377b9af0700fab70679da98264c6d3c08718fe26c6f885bfc8b68ffb7"
+  },
+  "fly": {
+    "proteins": 13815,
+    "candidates": 95419917,
+    "blocked": 288,
+    "positives": 10916,
+    "queries": 4336,
+    "positives_before_exclusion": 10916,
+    "positives_excluded": 0,
+    "fasta_sha256": "042713f802cc45412b91fb93fb3a68289c4c08e75240df84fff4bac7e2b42e78",
+    "blocked_sha256": "c4b4f6d65dc74c8b519ff71860fa8ef587376acdac612837f989580412eb33e1",
+    "pairs_sha256": "8b064aa53aac9f9e05fa82cd4bd41404dd23a6432bed61c07fa18376eaa843de"
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "model": "g2-42",
+    "dataset": "dscript",
+    "seed": 42,
+    "step": 16000,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.5987621097954791,
+    "completed": 16000,
+    "stop": "budget_cap",
+    "checkpoint_sha256": "b8258ccc846b9ae3a7d1a3aac4aa531b87ebedc42b36b917826255395ee6d684"
+  },
+  {
+    "model": "g2-43",
+    "dataset": "dscript",
+    "seed": 43,
+    "step": 14000,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.6036060279870828,
+    "completed": 16000,
+    "stop": "budget_cap",
+    "checkpoint_sha256": "8a168e9d6c7118eaf5aaf7b7de712a26c1e0290df75f50b35693be0665041c42"
+  },
+  {
+    "model": "g2-44",
+    "dataset": "dscript",
+    "seed": 44,
+    "step": 15200,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.5993003229278795,
+    "completed": 16000,
+    "stop": "budget_cap",
+    "checkpoint_sha256": "060d581fe6f884b0341da4d8485489a12b42f13eea1ebff01da9bc20a1e05542"
+  },
+  {
+    "model": "supervised_only",
+    "dataset": "dscript",
+    "seed": 42,
+    "step": 7200,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.31781485468245424,
+    "completed": 10000,
+    "stop": "validation_patience",
+    "checkpoint_sha256": "85efe685a3cf666de388434323f86eedef5b895ea1d73469896e1aaf29bc80dc"
+  },
+  {
+    "model": "random_weak",
+    "dataset": "dscript",
+    "seed": 42,
+    "step": 12400,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.40904198062432723,
+    "completed": 14800,
+    "stop": "validation_patience",
+    "checkpoint_sha256": "6323c5ea0dfce70e630b645e9deef5b7dd8a9c4c1758074ca2deb736c5ea5f8c"
+  },
+  {
+    "model": "cosine",
+    "dataset": "dscript",
+    "seed": 42,
+    "step": 6800,
+    "selection_rule": "validation_global_R100000",
+    "dev": 0.06539289558665232,
+    "completed": 10000,
+    "stop": "validation_patience",
+    "checkpoint_sha256": "675602bc4a2a80ac55acafc9b690bded08b35c45644ef07f02964ed9d9b887fe"
+  },
+  {
+    "model": "gold-g2-42",
+    "dataset": "gold",
+    "seed": 42,
+    "step": 5200,
+    "selection_rule": "validation_AP",
+    "dev": 0.6780282782006558,
+    "completed": 10000,
+    "stop": "validation_patience",
+    "checkpoint_sha256": "ef19931b8ac5719e03df43be06d12c2333c749eff8ccb3089195535fd22b57de"
+  }
+]

@@ -1,0 +1,7 @@
+Method,Five AP (%),Five AUROC (%),Gold AP (%),Gold AUROC (%)
+RaftPPI,52.53,84.87,68.57,68.68
+LoGoPPI,84.47,95.68,68.43,70.15
+ProteomeLM-PPI,80.43,95.62,71.97,72.16
+PLM-interact,83.57,95.26,69.12,70.10
+PPLM-PPI,84.72,95.76,—,—
+RunePPI,84.82,95.71,69.88,70.40

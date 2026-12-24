@@ -1,0 +1,8 @@
+# Install a PyTorch wheel appropriate for your CUDA environment.
+torch>=2.7,<2.9
+numpy>=1.26,<3
+transformers>=4.45,<5
+safetensors>=0.4
+scikit-learn>=1.4,<2
+# Used to load the Bernett Gold training and validation splits.
+pyarrow>=14

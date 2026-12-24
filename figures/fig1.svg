@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7in" height="3.26271in" viewBox="0 0 1180 550" stroke-linejoin="round">
+<title>RunePPI protein interaction retrieval with dynamic candidate mining</title>
+<desc>One shared ESM-2 independently encodes sequences x_i and x_j. Separate mean pooling gives z_i and z_j, each passed through the same pair of projections. The two cross-protein dot products are averaged. The current symmetric QK score is used to rank the training catalog every 400 steps for each query. Sample 8 candidates from eligible ranks 21 to 200. Both losses update the encoder and projections at every step. The same scoring rule supports two retrieval tasks. Illustrative values.</desc>
+<rect x="0" y="0" width="1180" height="550" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.25"/>
+<polyline points="822.000,11.000 822.000,143.000" fill="none" stroke="#A4ACB2" stroke-width="1.1"/>
+<polyline points="822.000,167.000 822.000,537.000" fill="none" stroke="#A4ACB2" stroke-width="1.1"/>
+<g id="shared-protein-encoder" transform="translate(0,0)">
+<text x="12.000" y="26.000" font-family="Times New Roman" font-size="22.5" font-style="normal" font-weight="bold" fill="#000000">(a)</text>
+<text x="48.000" y="26.000" font-family="Arial" font-size="21" font-style="normal" font-weight="bold" fill="#000000">Training with dynamic candidate mining</text>
+<rect x="111" y="43" width="291" height="201" rx="3" fill="#F8FAFC" stroke="#8A9EAD" stroke-width="1.25"/>
+<text x="126.609" y="64.000" font-family="Arial" font-size="17" font-style="normal" font-weight="bold" fill="#000000">Shared encoder and projections</text>
+</g>
+<g id="esm2" transform="translate(0,0)">
+<rect x="124" y="79" width="78" height="152" rx="3" fill="#E6F0FA" stroke="#306998" stroke-width="1.65"/>
+<text x="133.203" y="152.000" font-family="Arial" font-size="19.5" font-style="normal" font-weight="bold" fill="#000000">ESM-2</text>
+<text x="141.738" y="175.000" font-family="Arial" font-size="17" font-style="normal" font-weight="normal" fill="#000000">650M</text>
+</g>
+<g id="protein-i" transform="translate(0,0)">
+<rect x="12" y="101" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="16.099" y="119.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">M</text>
+<rect x="32" y="101" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="36.099" y="119.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">T</text>
+<text x="52.500" y="117.000" font-family="Times New Roman" font-size="18" font-style="normal" font-weight="normal" fill="#000000">…</text>
+<rect x="72" y="101" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="76.099" y="119.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">K</text>
+<text x="43.914" y="150.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">x</text>
+<text x="53.929" y="155.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<polyline points="96.000,114.000 114.800,114.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="122.000,114.000 114.000,117.680 114.000,110.320" fill="#262F37" stroke="none" stroke-width="0"/>
+<polyline points="202.000,114.000 279.300,114.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="286.000,114.000 278.500,117.450 278.500,110.550" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="208.075" y="104.000" font-family="Arial" font-size="15.6" font-style="normal" font-weight="normal" fill="#000000">Mean pool</text>
+<rect x="289" y="96.5" width="13" height="4.8" rx="0" fill="#497EAE" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="102.55" width="13" height="4.8" rx="0" fill="#B3D0E6" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="108.6" width="13" height="4.8" rx="0" fill="#285580" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="114.65" width="13" height="4.8" rx="0" fill="#7CAACF" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="120.7" width="13" height="4.8" rx="0" fill="#DCEAF4" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="126.75" width="13" height="4.8" rx="0" fill="#497EAE" stroke="none" stroke-width="1.25"/>
+<text x="289.016" y="148.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">z</text>
+<text x="297.828" y="153.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<polyline points="304.000,114.000 317.000,114.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<circle cx="317" cy="114" r="2.3" fill="#262F37" stroke="none" stroke-width="1.25"/>
+<polyline points="317.000,114.000 317.000,94.000 333.300,94.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="339.000,94.000 332.500,96.990 332.500,91.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="341" y="79" width="48" height="30" rx="2" fill="#E6F0FA" stroke="#306998" stroke-width="1.4"/>
+<text x="356.609" y="99.000" font-family="Times New Roman" font-size="21.5" font-style="italic" font-weight="normal" fill="#000000">f</text>
+<text x="362.833" y="103.945" font-family="Times New Roman" font-size="14.620000000000001" font-style="italic" font-weight="normal" fill="#000000">Q</text>
+<polyline points="389.000,94.000 408.300,94.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="414.000,94.000 407.500,96.990 407.500,91.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="423.297" y="99.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">q</text>
+<text x="434.547" y="104.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<polyline points="317.000,114.000 317.000,134.000 333.300,134.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="339.000,134.000 332.500,136.990 332.500,131.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="341" y="119" width="48" height="30" rx="2" fill="#DFF1E9" stroke="#137868" stroke-width="1.4"/>
+<text x="357.013" y="139.000" font-family="Times New Roman" font-size="21.5" font-style="italic" font-weight="normal" fill="#000000">f</text>
+<text x="363.236" y="143.945" font-family="Times New Roman" font-size="14.620000000000001" font-style="italic" font-weight="normal" fill="#000000">K</text>
+<polyline points="389.000,134.000 408.300,134.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="414.000,134.000 407.500,136.990 407.500,131.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="423.297" y="139.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">k</text>
+<text x="434.547" y="144.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+</g>
+<g id="protein-j" transform="translate(0,0)">
+<rect x="12" y="183" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="16.099" y="201.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">M</text>
+<rect x="32" y="183" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="36.099" y="201.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">L</text>
+<text x="52.500" y="199.000" font-family="Times New Roman" font-size="18" font-style="normal" font-weight="normal" fill="#000000">…</text>
+<rect x="72" y="183" width="19" height="26" rx="1.5" fill="#F1F4F6" stroke="#8897A1" stroke-width="1.0"/>
+<text x="76.099" y="201.900" font-family="Courier New" font-size="18" font-style="normal" font-weight="bold" fill="#000000">R</text>
+<text x="43.914" y="232.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">x</text>
+<text x="53.929" y="237.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">j</text>
+<polyline points="96.000,196.000 114.800,196.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="122.000,196.000 114.000,199.680 114.000,192.320" fill="#262F37" stroke="none" stroke-width="0"/>
+<polyline points="202.000,196.000 279.300,196.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="286.000,196.000 278.500,199.450 278.500,192.550" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="208.075" y="186.000" font-family="Arial" font-size="15.6" font-style="normal" font-weight="normal" fill="#000000">Mean pool</text>
+<rect x="289" y="178.5" width="13" height="4.8" rx="0" fill="#B3D0E6" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="184.55" width="13" height="4.8" rx="0" fill="#285580" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="190.6" width="13" height="4.8" rx="0" fill="#7CAACF" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="196.65" width="13" height="4.8" rx="0" fill="#DCEAF4" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="202.7" width="13" height="4.8" rx="0" fill="#497EAE" stroke="none" stroke-width="1.25"/>
+<rect x="289" y="208.75" width="13" height="4.8" rx="0" fill="#B3D0E6" stroke="none" stroke-width="1.25"/>
+<text x="289.016" y="230.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">z</text>
+<text x="297.828" y="235.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">j</text>
+<polyline points="304.000,196.000 317.000,196.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<circle cx="317" cy="196" r="2.3" fill="#262F37" stroke="none" stroke-width="1.25"/>
+<polyline points="317.000,196.000 317.000,176.000 333.300,176.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="339.000,176.000 332.500,178.990 332.500,173.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="341" y="161" width="48" height="30" rx="2" fill="#DFF1E9" stroke="#137868" stroke-width="1.4"/>
+<text x="357.013" y="181.000" font-family="Times New Roman" font-size="21.5" font-style="italic" font-weight="normal" fill="#000000">f</text>
+<text x="363.236" y="185.945" font-family="Times New Roman" font-size="14.620000000000001" font-style="italic" font-weight="normal" fill="#000000">K</text>
+<polyline points="389.000,176.000 408.300,176.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="414.000,176.000 407.500,178.990 407.500,173.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="423.297" y="181.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">k</text>
+<text x="434.547" y="186.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">j</text>
+<polyline points="317.000,196.000 317.000,216.000 333.300,216.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="339.000,216.000 332.500,218.990 332.500,213.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="341" y="201" width="48" height="30" rx="2" fill="#E6F0FA" stroke="#306998" stroke-width="1.4"/>
+<text x="356.609" y="221.000" font-family="Times New Roman" font-size="21.5" font-style="italic" font-weight="normal" fill="#000000">f</text>
+<text x="362.833" y="225.945" font-family="Times New Roman" font-size="14.620000000000001" font-style="italic" font-weight="normal" fill="#000000">Q</text>
+<polyline points="389.000,216.000 408.300,216.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="414.000,216.000 407.500,218.990 407.500,213.010" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="423.297" y="221.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="bold" fill="#000000">q</text>
+<text x="434.547" y="226.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">j</text>
+</g>
+<g id="symmetric-qk-scoring" transform="translate(0,0)">
+<rect x="505" y="43" width="295" height="201" rx="3" fill="#FFFFFF" stroke="#262F37" stroke-width="1.5"/>
+<text x="526.550" y="65.000" font-family="Arial" font-size="18.5" font-style="normal" font-weight="bold" fill="#000000">Current symmetric QK score</text>
+<polyline points="448.000,94.000 513.800,94.000" fill="none" stroke="#306998" stroke-width="1.9"/>
+<polygon points="521.000,94.000 513.000,97.680 513.000,90.320" fill="#306998" stroke="none" stroke-width="0"/>
+<polyline points="448.000,216.000 513.800,216.000" fill="none" stroke="#306998" stroke-width="1.9"/>
+<polygon points="521.000,216.000 513.000,219.680 513.000,212.320" fill="#306998" stroke="none" stroke-width="0"/>
+<polyline points="448.000,134.000 457.000,134.000 502.000,182.000 513.800,182.000" fill="none" stroke="#137868" stroke-width="1.9"/>
+<polygon points="521.000,182.000 513.000,185.680 513.000,178.320" fill="#137868" stroke="none" stroke-width="0"/>
+<polyline points="457.000,176.000 502.000,128.000" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+<polyline points="448.000,176.000 457.000,176.000 502.000,128.000 513.800,128.000" fill="none" stroke="#137868" stroke-width="1.9"/>
+<polygon points="521.000,128.000 513.000,131.680 513.000,124.320" fill="#137868" stroke="none" stroke-width="0"/>
+<rect x="523" y="85" width="86" height="52" rx="2.5" fill="#F4F7F9" stroke="#758794" stroke-width="1.35"/>
+<text x="544.693" y="118.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="bold" fill="#000000">q</text>
+<text x="557.193" y="123.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="557.943" y="106.730" font-family="Cambria Math" font-size="15.435" font-style="normal" font-weight="normal" fill="#000000">⊤</text>
+<text x="570.178" y="118.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="bold" fill="#000000">k</text>
+<text x="582.678" y="123.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">j</text>
+<polyline points="609.000,111.000 632.000,111.000 632.000,155.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<rect x="523" y="173" width="86" height="52" rx="2.5" fill="#F4F7F9" stroke="#758794" stroke-width="1.35"/>
+<text x="544.693" y="206.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="bold" fill="#000000">q</text>
+<text x="557.193" y="211.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">j</text>
+<text x="557.943" y="194.730" font-family="Cambria Math" font-size="15.435" font-style="normal" font-weight="normal" fill="#000000">⊤</text>
+<text x="570.178" y="206.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="bold" fill="#000000">k</text>
+<text x="582.678" y="211.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<polyline points="609.000,199.000 632.000,199.000 632.000,155.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<polyline points="632.000,155.000 648.800,155.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="656.000,155.000 648.000,158.680 648.000,151.320" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="658" y="119" width="125" height="72" rx="2.5" fill="#FFFFFF" stroke="#262F37" stroke-width="1.4"/>
+<text x="685.374" y="144.000" font-family="Arial" font-size="17.8" font-style="normal" font-weight="bold" fill="#000000">Average</text>
+<text x="690.550" y="174.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="700.334" y="179.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">ij</text>
+<text x="713.591" y="174.000" font-family="Times New Roman" font-size="24.5" font-style="normal" font-weight="normal" fill="#000000">=</text>
+<text x="731.409" y="174.000" font-family="Times New Roman" font-size="24.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="741.193" y="179.635" font-family="Times New Roman" font-size="16.66" font-style="italic" font-weight="normal" fill="#000000">ji</text>
+</g>
+<g id="dynamic-mining" transform="translate(0,90)">
+<polyline points="720.500,101.000 720.500,137.000 630.000,137.000 630.000,224.800" fill="none" stroke="#B45D18" stroke-width="2.5"/>
+<polygon points="630.000,234.000 625.400,224.000 634.600,224.000" fill="#B45D18" stroke="none" stroke-width="0"/>
+<text x="648.000" y="189.000" font-family="Arial" font-size="18" font-style="normal" font-weight="bold" fill="#000000">Every 400 steps</text>
+<text x="648.000" y="213.000" font-family="Arial" font-size="17.2" font-style="normal" font-weight="normal" fill="#000000">Re-rank by</text>
+<text x="740.324" y="212.000" font-family="Times New Roman" font-size="20" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="748.357" y="216.600" font-family="Times New Roman" font-size="13.600000000000001" font-style="italic" font-weight="normal" fill="#000000">ij</text>
+<text x="394.000" y="189.000" font-family="Arial" font-size="17" font-style="normal" font-weight="normal" fill="#000000">Training catalog for query</text>
+<text x="593.991" y="189.000" font-family="Times New Roman" font-size="20" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="394.000" y="213.000" font-family="Arial" font-size="17" font-style="normal" font-weight="normal" fill="#000000">Mask self and labeled pairs</text>
+<rect x="394" y="236" width="91" height="33" rx="0" fill="#F0F1F2" stroke="#8B969D" stroke-width="1.25"/>
+<text x="420.035" y="258.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="normal" fill="#000000">1–20</text>
+<rect x="485" y="236" width="216" height="33" rx="0" fill="#FEE2BA" stroke="#B45D18" stroke-width="1.25"/>
+<text x="563.802" y="258.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="bold" fill="#000000">21–200</text>
+<rect x="701" y="236" width="99" height="33" rx="0" fill="#F0F1F2" stroke="#8B969D" stroke-width="1.25"/>
+<text x="730.791" y="258.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="normal" fill="#000000">&gt;200</text>
+<polyline points="523.000,270.000 523.000,301.800" fill="none" stroke="#B45D18" stroke-width="2.35"/>
+<polygon points="523.000,310.000 518.860,301.000 527.140,301.000" fill="#B45D18" stroke="none" stroke-width="0"/>
+<text x="539.000" y="296.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="normal" fill="#000000">Sample 8 uniformly</text>
+</g>
+<g id="training-losses" transform="translate(0,90)">
+<text x="612.000" y="329.500" font-family="Arial" font-size="17.6" font-style="normal" font-weight="normal" fill="#000000">Mined candidates</text>
+<text x="772.853" y="329.500" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">U</text>
+<text x="788.991" y="334.560" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<polygon points="450.000,324.000 458.000,316.000 466.000,324.000 458.000,332.000 450.000,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="468.500,324.000 476.500,316.000 484.500,324.000 476.500,332.000 468.500,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="487.000,324.000 495.000,316.000 503.000,324.000 495.000,332.000 487.000,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="505.500,324.000 513.500,316.000 521.500,324.000 513.500,332.000 505.500,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="524.000,324.000 532.000,316.000 540.000,324.000 532.000,332.000 524.000,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="542.500,324.000 550.500,316.000 558.500,324.000 550.500,332.000 542.500,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="561.000,324.000 569.000,316.000 577.000,324.000 569.000,332.000 561.000,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<polygon points="579.500,324.000 587.500,316.000 595.500,324.000 587.500,332.000 579.500,324.000" fill="#F8BD72" stroke="#B45D18" stroke-width="1.3"/>
+<text x="612.000" y="379.500" font-family="Arial" font-size="17.6" font-style="normal" font-weight="normal" fill="#000000">2 labeled positives</text>
+<text x="774.078" y="379.500" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">P</text>
+<text x="787.766" y="384.560" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<circle cx="458.0" cy="374" r="8.05" fill="#A8DCD0" stroke="#137868" stroke-width="1.55"/>
+<polyline points="453.800,374.000 462.200,374.000" fill="none" stroke="#000000" stroke-width="1.55"/>
+<polyline points="458.000,369.800 458.000,378.200" fill="none" stroke="#000000" stroke-width="1.55"/>
+<circle cx="476.5" cy="374" r="8.05" fill="#A8DCD0" stroke="#137868" stroke-width="1.55"/>
+<polyline points="472.300,374.000 480.700,374.000" fill="none" stroke="#000000" stroke-width="1.55"/>
+<polyline points="476.500,369.800 476.500,378.200" fill="none" stroke="#000000" stroke-width="1.55"/>
+<text x="612.000" y="429.500" font-family="Arial" font-size="17.6" font-style="normal" font-weight="normal" fill="#000000">8 labeled negatives</text>
+<text x="773.460" y="429.500" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">N</text>
+<text x="788.384" y="434.560" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<rect x="450.65" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="453.900,424.000 462.100,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="469.15" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="472.400,424.000 480.600,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="487.65" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="490.900,424.000 499.100,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="506.15" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="509.400,424.000 517.600,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="524.65" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="527.900,424.000 536.100,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="543.15" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="546.400,424.000 554.600,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="561.65" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="564.900,424.000 573.100,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<rect x="580.15" y="416.65" width="14.7" height="14.7" rx="1.0" fill="#B4D3EE" stroke="#306998" stroke-width="1.25"/>
+<polyline points="583.400,424.000 591.600,424.000" fill="none" stroke="#000000" stroke-width="1.65"/>
+<polyline points="443.000,374.000 373.000,374.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<circle cx="373" cy="374" r="2.6" fill="#262F37" stroke="none" stroke-width="1.25"/>
+<polyline points="443.000,324.000 355.200,324.000" fill="none" stroke="#B45D18" stroke-width="2.2"/>
+<polygon points="348.000,324.000 356.000,320.320 356.000,327.680" fill="#B45D18" stroke="none" stroke-width="0"/>
+<polyline points="373.000,374.000 373.000,349.000 355.200,349.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="348.000,349.000 356.000,345.320 356.000,352.680" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="200" y="307" width="146" height="60" rx="2.5" fill="#FEEED9" stroke="#B45D18" stroke-width="1.4"/>
+<text x="229.747" y="332.000" font-family="Cambria Math" font-size="22" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="242.984" y="337.060" font-family="Times New Roman" font-size="14.96" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<text x="253.962" y="332.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">(</text>
+<text x="261.288" y="332.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">P</text>
+<text x="274.977" y="337.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="279.133" y="332.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">,</text>
+<text x="288.633" y="332.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">U</text>
+<text x="304.771" y="337.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="308.927" y="332.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">)</text>
+<text x="244.349" y="355.000" font-family="Times New Roman" font-size="19.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="252.187" y="359.485" font-family="Times New Roman" font-size="13.260000000000002" font-style="italic" font-weight="normal" fill="#000000">ip</text>
+<text x="267.501" y="355.000" font-family="Times New Roman" font-size="19.5" font-style="normal" font-weight="normal" fill="#000000">&gt;</text>
+<text x="283.499" y="355.000" font-family="Times New Roman" font-size="19.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="291.337" y="359.485" font-family="Times New Roman" font-size="13.260000000000002" font-style="italic" font-weight="normal" fill="#000000">iu</text>
+<polyline points="200.000,337.000 181.000,337.000 181.000,374.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<polyline points="443.000,424.000 355.200,424.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="348.000,424.000 356.000,420.320 356.000,427.680" fill="#262F37" stroke="none" stroke-width="0"/>
+<polyline points="373.000,374.000 373.000,399.000 355.200,399.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="348.000,399.000 356.000,395.320 356.000,402.680" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="200" y="381" width="146" height="60" rx="2.5" fill="#E6F0FA" stroke="#306998" stroke-width="1.4"/>
+<text x="229.941" y="406.000" font-family="Cambria Math" font-size="22" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="243.178" y="411.060" font-family="Times New Roman" font-size="14.96" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<text x="254.982" y="406.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">(</text>
+<text x="262.308" y="406.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">P</text>
+<text x="275.996" y="411.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="280.153" y="406.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">,</text>
+<text x="289.653" y="406.000" font-family="Times New Roman" font-size="22" font-style="italic" font-weight="normal" fill="#000000">N</text>
+<text x="304.577" y="411.060" font-family="Times New Roman" font-size="14.96" font-style="italic" font-weight="normal" fill="#000000">i</text>
+<text x="308.733" y="406.000" font-family="Times New Roman" font-size="22" font-style="normal" font-weight="normal" fill="#000000">)</text>
+<text x="244.349" y="429.000" font-family="Times New Roman" font-size="19.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="252.187" y="433.485" font-family="Times New Roman" font-size="13.260000000000002" font-style="italic" font-weight="normal" fill="#000000">ip</text>
+<text x="267.501" y="429.000" font-family="Times New Roman" font-size="19.5" font-style="normal" font-weight="normal" fill="#000000">&gt;</text>
+<text x="283.499" y="429.000" font-family="Times New Roman" font-size="19.5" font-style="italic" font-weight="normal" fill="#000000">s</text>
+<text x="291.337" y="433.485" font-family="Times New Roman" font-size="13.260000000000002" font-style="italic" font-weight="normal" fill="#000000">in</text>
+<polyline points="200.000,411.000 181.000,411.000 181.000,374.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<polyline points="181.000,374.000 165.200,374.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="158.000,374.000 166.000,370.320 166.000,377.680" fill="#262F37" stroke="none" stroke-width="0"/>
+<rect x="12" y="349" width="144" height="50" rx="2.5" fill="#FFFFFF" stroke="#262F37" stroke-width="1.4"/>
+<text x="31.979" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="46.397" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<text x="62.183" y="380.000" font-family="Times New Roman" font-size="24" font-style="normal" font-weight="normal" fill="#000000">+</text>
+<text x="79.718" y="380.000" font-family="Times New Roman" font-size="24" font-style="normal" font-weight="normal" fill="#000000">0.2</text>
+<text x="110.718" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="125.136" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<polyline points="84.000,349.000 84.000,186.000 163.000,186.000 163.000,163.700" fill="none" stroke="#306998" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="163.000,156.000 166.910,164.500 159.090,164.500" fill="#306998" stroke="none" stroke-width="0"/>
+<text x="99.000" y="220.000" font-family="Arial" font-size="18" font-style="normal" font-weight="bold" fill="#000000">Every step</text>
+<text x="99.000" y="244.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="normal" fill="#000000">Update ESM-2 and both</text>
+<text x="99.000" y="268.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="normal" fill="#000000">QK projections</text>
+</g>
+<g id="retrieval" transform="translate(0,0)">
+<text x="841.000" y="26.000" font-family="Times New Roman" font-size="22.5" font-style="normal" font-weight="bold" fill="#000000">(b)</text>
+<text x="877.000" y="26.000" font-family="Arial" font-size="21" font-style="normal" font-weight="bold" fill="#000000">Proteome-wide retrieval</text>
+<polyline points="783.000,155.000 878.800,155.000" fill="none" stroke="#262F37" stroke-width="1.8"/>
+<polygon points="887.000,155.000 878.000,159.140 878.000,150.860" fill="#262F37" stroke="none" stroke-width="0"/>
+<text x="919.848" y="112.000" font-family="Arial" font-size="19" font-style="normal" font-weight="bold" fill="#000000">All-pairs score matrix</text>
+<text x="923.201" y="161.000" font-family="Times New Roman" font-size="25" font-style="italic" font-weight="bold" fill="#000000">S</text>
+<text x="942.105" y="161.000" font-family="Times New Roman" font-size="25" font-style="normal" font-weight="normal" fill="#000000">=</text>
+<text x="962.454" y="151.500" font-family="Times New Roman" font-size="18.0" font-style="normal" font-weight="normal" fill="#000000">1</text>
+<text x="962.454" y="169.500" font-family="Times New Roman" font-size="18.0" font-style="normal" font-weight="normal" fill="#000000">2</text>
+<polyline points="961.204,154.750 972.704,154.750" fill="none" stroke="#000000" stroke-width="1.1"/>
+<text x="975.704" y="161.000" font-family="Times New Roman" font-size="25" font-style="normal" font-weight="normal" fill="#000000">(</text>
+<text x="984.029" y="161.000" font-family="Times New Roman" font-size="25" font-style="italic" font-weight="bold" fill="#000000">Q</text>
+<text x="1003.083" y="161.000" font-family="Times New Roman" font-size="25" font-style="italic" font-weight="bold" fill="#000000">K</text>
+<text x="1020.758" y="149.500" font-family="Cambria Math" font-size="15.75" font-style="normal" font-weight="normal" fill="#000000">⊤</text>
+<text x="1036.202" y="161.000" font-family="Times New Roman" font-size="25" font-style="normal" font-weight="normal" fill="#000000">+</text>
+<text x="1055.301" y="161.000" font-family="Times New Roman" font-size="25" font-style="italic" font-weight="bold" fill="#000000">K</text>
+<text x="1072.976" y="161.000" font-family="Times New Roman" font-size="25" font-style="italic" font-weight="bold" fill="#000000">Q</text>
+<text x="1092.030" y="149.500" font-family="Cambria Math" font-size="15.75" font-style="normal" font-weight="normal" fill="#000000">⊤</text>
+<text x="1102.474" y="161.000" font-family="Times New Roman" font-size="25" font-style="normal" font-weight="normal" fill="#000000">)</text>
+<text x="918.233" y="205.000" font-family="Arial" font-size="17" font-style="normal" font-weight="normal" fill="#000000">Encode each protein once</text>
+<polyline points="1017.000,224.000 1017.000,253.000" fill="none" stroke="#262F37" stroke-width="1.6"/>
+<polyline points="1017.000,253.000 922.000,253.000 922.000,278.800" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="922.000,286.000 918.320,278.000 925.680,278.000" fill="#262F37" stroke="none" stroke-width="0"/>
+<polyline points="1017.000,253.000 1092.000,253.000 1092.000,278.800" fill="none" stroke="#262F37" stroke-width="1.65"/>
+<polygon points="1092.000,286.000 1088.320,278.000 1095.680,278.000" fill="#262F37" stroke="none" stroke-width="0"/>
+</g>
+<g id="retrieval-examples" transform="translate(0,90)">
+<text x="863.914" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<text x="840.164" y="276.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<rect x="858.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="861.000,278.500 875.500,264.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="879.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#C0D6E7" stroke="none" stroke-width="1.25"/>
+<rect x="901.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#5889B4" stroke="none" stroke-width="1.25"/>
+<rect x="922.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#D0E0ED" stroke="none" stroke-width="1.25"/>
+<rect x="944.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#9BBFDB" stroke="none" stroke-width="1.25"/>
+<rect x="965.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#356B9D" stroke="none" stroke-width="1.25"/>
+<text x="885.414" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<text x="840.164" y="298.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<rect x="879.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="882.500,300.000 897.000,285.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="901.0" y="282.5" width="20.5" height="20.5" rx="0" fill="#A9C7DF" stroke="none" stroke-width="1.25"/>
+<rect x="922.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#4175A5" stroke="none" stroke-width="1.25"/>
+<rect x="944.0" y="282.5" width="20.5" height="20.5" rx="0" fill="#D7E4EF" stroke="none" stroke-width="1.25"/>
+<rect x="965.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#BBD3E6" stroke="none" stroke-width="1.25"/>
+<text x="906.514" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">C</text>
+<text x="839.764" y="319.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">C</text>
+<rect x="901.0" y="304.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="904.000,321.500 918.500,307.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="922.5" y="304.0" width="20.5" height="20.5" rx="0" fill="#DDE9F2" stroke="none" stroke-width="1.25"/>
+<rect x="944.0" y="304.0" width="20.5" height="20.5" rx="0" fill="#7DAACF" stroke="none" stroke-width="1.25"/>
+<rect x="965.5" y="304.0" width="20.5" height="20.5" rx="0" fill="#6E9DC4" stroke="none" stroke-width="1.25"/>
+<text x="928.014" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">D</text>
+<text x="839.764" y="341.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">D</text>
+<rect x="922.5" y="325.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="925.500,343.000 940.000,328.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="944.0" y="325.5" width="20.5" height="20.5" rx="0" fill="#5C8DB8" stroke="none" stroke-width="1.25"/>
+<rect x="965.5" y="325.5" width="20.5" height="20.5" rx="0" fill="#D4E3EF" stroke="none" stroke-width="1.25"/>
+<text x="949.914" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">E</text>
+<text x="840.164" y="362.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">E</text>
+<rect x="944.0" y="347.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="947.000,364.500 961.500,350.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="965.5" y="347.0" width="20.5" height="20.5" rx="0" fill="#32689A" stroke="none" stroke-width="1.25"/>
+<text x="971.821" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">F</text>
+<text x="840.571" y="384.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">F</text>
+<rect x="965.5" y="368.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="968.500,386.000 983.000,371.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<circle cx="975.75" cy="357.25" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<circle cx="975.75" cy="271.25" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<circle cx="932.75" cy="292.75" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<text x="850.197" y="219.000" font-family="Arial" font-size="17.7" font-style="normal" font-weight="bold" fill="#000000">Global screening</text>
+<text x="878.479" y="416.000" font-family="Arial" font-size="17.4" font-style="normal" font-weight="normal" fill="#000000">Top 3 pairs</text>
+<text x="852.470" y="441.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="bold" fill="#000000">E–F    A–F    B–D</text>
+<text x="1033.914" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<text x="1010.164" y="276.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<rect x="1028.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1031.000,278.500 1045.500,264.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1049.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#C0D6E7" stroke="none" stroke-width="1.25"/>
+<rect x="1071.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#5889B4" stroke="none" stroke-width="1.25"/>
+<rect x="1092.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#D0E0ED" stroke="none" stroke-width="1.25"/>
+<rect x="1114.0" y="261.0" width="20.5" height="20.5" rx="0" fill="#9BBFDB" stroke="none" stroke-width="1.25"/>
+<rect x="1135.5" y="261.0" width="20.5" height="20.5" rx="0" fill="#356B9D" stroke="none" stroke-width="1.25"/>
+<text x="1055.414" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<text x="1010.164" y="298.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<rect x="1028.0" y="282.5" width="20.5" height="20.5" rx="0" fill="#C0D6E7" stroke="none" stroke-width="1.25"/>
+<rect x="1049.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1052.500,300.000 1067.000,285.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1071.0" y="282.5" width="20.5" height="20.5" rx="0" fill="#A9C7DF" stroke="none" stroke-width="1.25"/>
+<rect x="1092.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#4175A5" stroke="none" stroke-width="1.25"/>
+<rect x="1114.0" y="282.5" width="20.5" height="20.5" rx="0" fill="#D7E4EF" stroke="none" stroke-width="1.25"/>
+<rect x="1135.5" y="282.5" width="20.5" height="20.5" rx="0" fill="#BBD3E6" stroke="none" stroke-width="1.25"/>
+<text x="1076.514" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">C</text>
+<text x="1009.764" y="319.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="bold" fill="#000000">C</text>
+<rect x="1028.0" y="304.0" width="20.5" height="20.5" rx="0" fill="#5889B4" stroke="none" stroke-width="1.25"/>
+<rect x="1049.5" y="304.0" width="20.5" height="20.5" rx="0" fill="#A9C7DF" stroke="none" stroke-width="1.25"/>
+<rect x="1071.0" y="304.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1074.000,321.500 1088.500,307.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1092.5" y="304.0" width="20.5" height="20.5" rx="0" fill="#DDE9F2" stroke="none" stroke-width="1.25"/>
+<rect x="1114.0" y="304.0" width="20.5" height="20.5" rx="0" fill="#7DAACF" stroke="none" stroke-width="1.25"/>
+<rect x="1135.5" y="304.0" width="20.5" height="20.5" rx="0" fill="#6E9DC4" stroke="none" stroke-width="1.25"/>
+<text x="1098.014" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">D</text>
+<text x="1009.764" y="341.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">D</text>
+<rect x="1028.0" y="325.5" width="20.5" height="20.5" rx="0" fill="#D0E0ED" stroke="none" stroke-width="1.25"/>
+<rect x="1049.5" y="325.5" width="20.5" height="20.5" rx="0" fill="#4175A5" stroke="none" stroke-width="1.25"/>
+<rect x="1071.0" y="325.5" width="20.5" height="20.5" rx="0" fill="#DDE9F2" stroke="none" stroke-width="1.25"/>
+<rect x="1092.5" y="325.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1095.500,343.000 1110.000,328.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1114.0" y="325.5" width="20.5" height="20.5" rx="0" fill="#5C8DB8" stroke="none" stroke-width="1.25"/>
+<rect x="1135.5" y="325.5" width="20.5" height="20.5" rx="0" fill="#D4E3EF" stroke="none" stroke-width="1.25"/>
+<text x="1119.914" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">E</text>
+<text x="1010.164" y="362.750" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">E</text>
+<rect x="1028.0" y="347.0" width="20.5" height="20.5" rx="0" fill="#9BBFDB" stroke="none" stroke-width="1.25"/>
+<rect x="1049.5" y="347.0" width="20.5" height="20.5" rx="0" fill="#D7E4EF" stroke="none" stroke-width="1.25"/>
+<rect x="1071.0" y="347.0" width="20.5" height="20.5" rx="0" fill="#7DAACF" stroke="none" stroke-width="1.25"/>
+<rect x="1092.5" y="347.0" width="20.5" height="20.5" rx="0" fill="#5C8DB8" stroke="none" stroke-width="1.25"/>
+<rect x="1114.0" y="347.0" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1117.000,364.500 1131.500,350.000" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1135.5" y="347.0" width="20.5" height="20.5" rx="0" fill="#32689A" stroke="none" stroke-width="1.25"/>
+<text x="1141.821" y="255.000" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">F</text>
+<text x="1010.571" y="384.250" font-family="Arial" font-size="14.5" font-style="normal" font-weight="normal" fill="#000000">F</text>
+<rect x="1028.0" y="368.5" width="20.5" height="20.5" rx="0" fill="#356B9D" stroke="none" stroke-width="1.25"/>
+<rect x="1049.5" y="368.5" width="20.5" height="20.5" rx="0" fill="#BBD3E6" stroke="none" stroke-width="1.25"/>
+<rect x="1071.0" y="368.5" width="20.5" height="20.5" rx="0" fill="#6E9DC4" stroke="none" stroke-width="1.25"/>
+<rect x="1092.5" y="368.5" width="20.5" height="20.5" rx="0" fill="#D4E3EF" stroke="none" stroke-width="1.25"/>
+<rect x="1114.0" y="368.5" width="20.5" height="20.5" rx="0" fill="#32689A" stroke="none" stroke-width="1.25"/>
+<rect x="1135.5" y="368.5" width="20.5" height="20.5" rx="0" fill="#F2F3F3" stroke="none" stroke-width="1.25"/>
+<polyline points="1138.500,386.000 1153.000,371.500" fill="none" stroke="#8D959C" stroke-width="1.25"/>
+<rect x="1026" y="302.0" width="132.0" height="24.5" rx="0" fill="none" stroke="#000000" stroke-width="1.3"/>
+<circle cx="1038.25" cy="314.25" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<circle cx="1145.75" cy="314.25" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<circle cx="1124.25" cy="314.25" r="4.4" fill="#FFFFFF" stroke="#000000" stroke-width="1.55"/>
+<text x="1024.113" y="219.000" font-family="Arial" font-size="17.7" font-style="normal" font-weight="bold" fill="#000000">Partner retrieval</text>
+<text x="1048.483" y="416.000" font-family="Arial" font-size="17.4" font-style="normal" font-weight="normal" fill="#000000">Top 3 for C</text>
+<text x="1055.052" y="441.000" font-family="Arial" font-size="17.5" font-style="normal" font-weight="bold" fill="#000000">A    F    E</text>
+</g>
+</svg>

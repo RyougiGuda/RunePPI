@@ -1,0 +1,92 @@
+{
+  "panels": {
+    "human": {
+      "proteins": 20315,
+      "candidates": 205920101,
+      "blocked": 419354,
+      "fasta_sha256": "64aff827cc2d59e7d411bbd28d79f0f96ae0e6bf44338ef38fc31bddeecf267c",
+      "blocked_sha256": "18816dc247f5b7091c99691b9a4f3bd6515d26e0864a735703842ea1957bc57d",
+      "keep_sha256": "e1a3698054bc0931affe20d2955c9752ac1aaf25dae3074993be7ea7e3117ff8",
+      "distant_sha256": "d2a0b14825c08f4246d1acdd07c71bdc653898115f09d5a626aea6a56c800f63",
+      "positives": 70580,
+      "queries": 11133,
+      "pairs_sha256": "d75924d77cf346d7e66fd10619a490092fa31ba5feeaf5d41b2290d66d907ecb",
+      "target": 902
+    },
+    "yeast": {
+      "proteins": 6630,
+      "candidates": 21975135,
+      "blocked": 0,
+      "fasta_sha256": "a087ef804b592ff72801b749570319ec06bc4041882346c951d95ad856af99cd",
+      "blocked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "keep_sha256": "01b7fe7ce15cb462cc03eafe1adab8ed8504b862443e51a86e29ba034495d49a",
+      "positives": 11288,
+      "queries": 3946,
+      "pairs_sha256": "e98fd17377b9af0700fab70679da98264c6d3c08718fe26c6f885bfc8b68ffb7",
+      "target": 2014
+    },
+    "fly": {
+      "proteins": 13815,
+      "candidates": 95419917,
+      "blocked": 288,
+      "fasta_sha256": "042713f802cc45412b91fb93fb3a68289c4c08e75240df84fff4bac7e2b42e78",
+      "blocked_sha256": "c4b4f6d65dc74c8b519ff71860fa8ef587376acdac612837f989580412eb33e1",
+      "keep_sha256": "15de69294a81ee18e742d5fc61cdebf8dc52d28b381e8a0e8e0fc7bf071465d9",
+      "positives": 10916,
+      "queries": 4336,
+      "pairs_sha256": "8b064aa53aac9f9e05fa82cd4bd41404dd23a6432bed61c07fa18376eaa843de",
+      "target": 294
+    }
+  },
+  "checkpoints": {
+    "cosine": {
+      "dataset": "dscript",
+      "arm": "cosine",
+      "seed": 42,
+      "step": 6800,
+      "checkpoint_sha256": "675602bc4a2a80ac55acafc9b690bded08b35c45644ef07f02964ed9d9b887fe"
+    },
+    "g2-42": {
+      "dataset": "dscript",
+      "arm": "g2",
+      "seed": 42,
+      "step": 16000,
+      "checkpoint_sha256": "b8258ccc846b9ae3a7d1a3aac4aa531b87ebedc42b36b917826255395ee6d684"
+    },
+    "g2-43": {
+      "dataset": "dscript",
+      "arm": "g2",
+      "seed": 43,
+      "step": 14000,
+      "checkpoint_sha256": "8a168e9d6c7118eaf5aaf7b7de712a26c1e0290df75f50b35693be0665041c42"
+    },
+    "g2-44": {
+      "dataset": "dscript",
+      "arm": "g2",
+      "seed": 44,
+      "step": 15200,
+      "checkpoint_sha256": "060d581fe6f884b0341da4d8485489a12b42f13eea1ebff01da9bc20a1e05542"
+    },
+    "gold-g2-42": {
+      "dataset": "gold",
+      "arm": "g2",
+      "seed": 42,
+      "step": 5200,
+      "checkpoint_sha256": "ef19931b8ac5719e03df43be06d12c2333c749eff8ccb3089195535fd22b57de"
+    },
+    "random_weak": {
+      "dataset": "dscript",
+      "arm": "random_weak",
+      "seed": 42,
+      "step": 12400,
+      "checkpoint_sha256": "6323c5ea0dfce70e630b645e9deef5b7dd8a9c4c1758074ca2deb736c5ea5f8c"
+    },
+    "supervised_only": {
+      "dataset": "dscript",
+      "arm": "supervised_only",
+      "seed": 42,
+      "step": 7200,
+      "checkpoint_sha256": "85efe685a3cf666de388434323f86eedef5b895ea1d73469896e1aaf29bc80dc"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "population": "Common human queries with at least one known partner",
+  "unit": "percentage points",
+  "models": [
+    "g2-42",
+    "logoppi"
+  ],
+  "direction": "RunePPI seed 42 minus LoGoPPI",
+  "method": "paired percentile bootstrap of query indices at fixed checkpoints",
+  "note": "Queries can share endpoints. Intervals omit training-seed uncertainty.",
+  "seed": 20261223,
+  "queries": 11133,
+  "repeats": 10000,
+  "metrics": {
+    "r10": {
+      "difference_pp": 1.258139899071543,
+      "low95_pp": 1.0108867612086332,
+      "high95_pp": 1.504672115371051
+    },
+    "r100": {
+      "difference_pp": 1.333529794151003,
+      "low95_pp": 1.0004341387565436,
+      "high95_pp": 1.679560974463516
+    }
+  }
+}
