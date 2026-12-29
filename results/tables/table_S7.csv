@@ -1,0 +1,7 @@
+Processing step,Positives removed,Positives retained
+Public human validation split,—,"4,794"
+Exclude pairs with one or both sequences absent from the catalog,"1,069","3,725"
+Exclude self-pairs,0,"3,725"
+Exclude training pairs of either label,9,"3,716"
+Merge identical unordered pairs with the same label,0,"3,716"
+Exclude pairs with conflicting validation labels,0,"3,716"

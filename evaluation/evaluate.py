@@ -90,7 +90,7 @@ def classification(scores, data):
     return out
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scores", type=Path, required=True, help="1D .npy score vector")
     parser.add_argument("--labels", type=Path, required=True, help="Input .npz file")
@@ -100,7 +100,7 @@ def main():
     parser.add_argument("--target", type=int, help="Minimum budget to recover this many hits")
     parser.add_argument("--details", type=Path, help="Optional output .npz of ranks and query metrics")
     parser.add_argument("--classification", action="store_true", help="Use labeled pair rows")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     check(not args.out.exists(), "Choose an unused report path")
     if args.classification:
         check(args.panel is None and args.target is None and args.details is None,

@@ -1,6 +1,6 @@
-Method,Load (s),Encode (s),Score (s),Top K (s),Total (s)
-RaftPPI,3.08,49.18,6.40,2.48,61.15
-RunePPI seed 42,9.34,254.63,6.18,1.90,272.04
-Frozen ESM-2,0.98,262.46,10.59,2.71,276.74
-ProteomeLM-PPI,2.35,610.14,160.72,2.27,775.48
-LoGoPPI,9.36,249.31,"8,699.76",2.81,"8,961.25"
+Method,Unique proteins,Coverage (%),Top 1% endpoint share (%),H@100K ↑
+RaftPPI,"5,710",28.11,22.12,419
+LoGoPPI,"6,024",29.65,25.26,902
+ProteomeLM-PPI,"4,235",20.85,41.54,415
+Frozen ESM-2,"10,559",51.98,20.72,490
+RunePPI,"9,863",48.55,20.92,"1,736"

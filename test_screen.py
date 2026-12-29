@@ -7,12 +7,12 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import numpy as np
 
 from evaluation.metrics import pack
 from screen import endpoints, main, select
+from evaluation.utils import REFERENCE
 
 
 class ShortlistTest(unittest.TestCase):
@@ -32,43 +32,29 @@ class ShortlistTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             select(values.copy(), blocked, 6)
 
+    def test_mismatched_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fasta = root / "two.fasta"
+            fasta.write_text(">A\nAC\n>B\nDE\n", encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "fingerprint mismatch"):
+                main(["--fasta", str(fasta), "--model-dir", tmp, "--checkpoint", str(fasta),
+                      "--top", "1", "--out", str(root / "out"), "--device", "cpu",
+                      "--verify-checkpoint", next(iter(REFERENCE["checkpoints"]))])
+            self.assertFalse((root / "out").exists())
+
     @unittest.skipUnless(os.environ.get("TINY_ESM") == "1", "Set TINY_ESM=1 for local ESM test")
     def test_screen_and_evaluate_offline(self):
         """Temporary random weights exercise both CLIs without downloading assets."""
         import torch
-        from transformers import EsmConfig, EsmModel, EsmTokenizer
-        from training.model import Retriever, PureQK
-        from evaluation.evaluate import main as evaluate
+        from examples.demo import run
 
-        old_threads = torch.get_num_threads()
-        self.addCleanup(torch.set_num_threads, old_threads)
-        with tempfile.TemporaryDirectory() as tmp, torch.random.fork_rng(devices=[]):
-            path = Path(tmp)
-            torch.manual_seed(42)
-            vocab = path / "vocab.txt"
-            vocab.write_text("<cls>\n<pad>\n<eos>\n<unk>\nA\nC\nD\nE\n<mask>\n", encoding="ascii")
-            EsmTokenizer(vocab_file=str(vocab)).save_pretrained(path)
-            # Keep the checkpoint's required output width but use only one layer.
-            config = EsmConfig(vocab_size=9, hidden_size=1280, num_attention_heads=20,
-                               num_hidden_layers=1, intermediate_size=32, pad_token_id=1,
-                               mask_token_id=8, token_dropout=False, use_cache=False)
-            config.save_pretrained(path)
-            net = Retriever(EsmModel(config, add_pooling_layer=False))
-            head = PureQK(1280)
-            checkpoint = path / "synthetic.pt"
-            torch.save(dict(dataset="dscript", arm="g2", seed=42, step=0,
-                            model=net.state_dict(), metric=head.state_dict()), checkpoint)
-            fasta = path / "tiny.fasta"
-            fasta.write_text(">a\nAC\n>b\nCD\n>c\nDE\n>d\nEA\n", encoding="ascii")
-            labels = path / "pairs.npz"
-            np.savez(labels, blocked=np.array([[0, 1]], dtype=np.int64),
-                     pairs=np.array([[1, 3]], dtype=np.int64))
-            out = path / "out"
-            args = ["screen.py", "--checkpoint", str(checkpoint), "--model-dir", str(path),
-                    "--fasta", str(fasta), "--exclude", str(labels), "--top", "5",
-                    "--device", "cpu", "--out", str(out)]
-            with patch("sys.argv", args), contextlib.redirect_stdout(io.StringIO()):
-                main()
+        self.addCleanup(torch.set_num_threads, torch.get_num_threads())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "demo"
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(path)
+            out = path / "screen"
             with (out / "shortlist.tsv").open(encoding="utf-8") as stream:
                 rows = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual(len(rows), 5)
@@ -77,10 +63,6 @@ class ShortlistTest(unittest.TestCase):
             scores = [float(r["score"]) for r in rows]
             self.assertEqual(scores, sorted(scores, reverse=True))
             report = path / "report.json"
-            args = ["evaluate", "--scores", str(out / "scores.npy"), "--labels", str(labels),
-                    "--out", str(report), "--target", "1"]
-            with patch("sys.argv", args), contextlib.redirect_stdout(io.StringIO()):
-                evaluate()
             summary = json.loads(report.read_text(encoding="utf-8"))["common"]
             self.assertEqual((summary["candidates"], summary["positives"]), (5, 1))
 

@@ -1,7 +1,6 @@
-Method,Five AP (%),Five AUROC (%),Gold AP (%),Gold AUROC (%)
-RaftPPI,52.53,84.87,68.57,68.68
-LoGoPPI,84.47,95.68,68.43,70.15
-ProteomeLM-PPI,80.43,95.62,71.97,72.16
-PLM-interact,83.57,95.26,69.12,70.10
-PPLM-PPI,84.72,95.76,—,—
-RunePPI,84.82,95.71,69.88,70.40
+Method,Entity-new H@10K,Entity-new H@100K,Entity-new R@10 (%),Sequence-distant H@10K,Sequence-distant H@100K,Sequence-distant R@10 (%)
+RaftPPI,16,45,6.42,8,22,10.87
+LoGoPPI,13,90,11.36,9,37,17.36
+ProteomeLM-PPI,32,82,10.87,18,43,17.97
+Frozen ESM-2,16,48,7.85,13,28,17.41
+RunePPI,48.3,102.3,13.53,21.3,46.0,18.25

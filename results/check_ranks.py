@@ -9,15 +9,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from verify import METHOD, ROOT, check, rows, table
-
-RUN_NAMES = {
-    "RaftPPI": "raftppi",
-    "LoGoPPI": "logoppi",
-    "ProteomeLM-PPI": "proteomelm-ppi",
-    "Frozen ESM-2": "esm_mean_cosine",
-    **{f"{METHOD} seed {s}": f"g2-{s}" for s in (42, 43, 44)},
-}
+from verify import ROOT, RUN_NAMES, check, coverage_runs, rows, table, verify_human
 
 
 def mass(first, last, k):
@@ -26,7 +18,9 @@ def mass(first, last, k):
 
 
 def verify_archive(archive):
+    verify_human()
     catalogs = json.loads((ROOT / "catalogs.json").read_text(encoding="utf-8"))
+    coverage = coverage_runs()
     budgets = {r["Species"]: r for r in rows("matched_budget.csv")}
     locks = json.loads((ROOT / "checkpoints.json").read_text(encoding="utf-8"))
     for lock in locks:
@@ -44,6 +38,8 @@ def verify_archive(archive):
         report = json.loads(archive.read(f"reports/{section}.json"))
         if report["pairs_sha256"] != catalogs[species]["pairs_sha256"]:
             raise ValueError(f"Pair reference mismatch for {key}")
+        if species == "human" and coverage[row["Model"]]["score_sha256"] != report["score_sha256"]:
+            raise ValueError(f"Coverage score mismatch for {key}")
         payload = archive.read(f"reports/details/{key}.npz")
         if hashlib.sha256(payload).hexdigest() != report["details_sha256"]:
             raise ValueError(f"Invalid rank file for {key}")
@@ -70,10 +66,18 @@ def verify_archive(archive):
 
     methods = {"Supervised only": "supervised_only", "Random + QK": "random_weak",
                "Mined + cosine": "cosine"}
-    for row in table(6):
+    for row in table(8):
         if row["Variant"] in methods:
+            run = methods[row["Variant"]]
+            report = json.loads(archive.read(f"reports/human/{run}.json"))
+            if report["pairs_sha256"] != catalogs["human"]["pairs_sha256"]:
+                raise ValueError(f"Pair reference mismatch for {run} on human")
+            with np.load(io.BytesIO(archive.read(f"reports/details/{run}-human.npz")),
+                         allow_pickle=False) as ranks:
+                for k in (10, 100):
+                    check(row[f"Human H@{k}K"], mass(ranks["first"], ranks["last"], k * 1000).sum(), run)
+                check(row["Human R@10 (%)"], 100 * ranks["r10"].mean(), run)
             for species in ("yeast", "fly"):
-                run = methods[row["Variant"]]
                 report = json.loads(archive.read(f"reports/external/{run}-{species}.json"))
                 if report["pairs_sha256"] != catalogs[species]["pairs_sha256"]:
                     raise ValueError(f"Pair reference mismatch for {run} on {species}")
@@ -87,4 +91,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with ZipFile(args.archive) as archive:
         verify_archive(archive)
-    print("Verified checkpoint identities, rank intervals, matched budgets and external ablation hits.")
+    print("Verified checkpoints, coverage digests, rank intervals, matched budgets and ablation recovery.")

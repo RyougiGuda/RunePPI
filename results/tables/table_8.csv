@@ -1,0 +1,6 @@
+Variant,Five AP (%),Human R@10 (%),Human H@10K,Human H@100K,Yeast H@100K,Fly H@100K
+Supervised only,82.38,2.06,225,983,"1,674",239
+Random + QK,84.29,2.63,298,"1,305","2,072",362
+Mined + cosine,75.56,3.66,45,512,"1,750",483
+Mined + QK (RunePPI),84.82,4.09,362,"1,736","2,297.3",450.7
+RunePPI SD,0.24,0.11,4.6,60.8,133.2,36.6

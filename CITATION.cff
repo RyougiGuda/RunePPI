@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the Git commit used in your analysis."
+type: software
+title: "RunePPI: Learning to rank protein pairs for efficient proteome-wide interaction screening"
+authors:
+  - name: RunePPI contributors
+repository-code: "https://github.com/RyougiGuda/RunePPI"
+license: MIT
+keywords:
+  - protein-protein interactions
+  - proteome-wide screening
+  - information retrieval

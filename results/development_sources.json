@@ -1,0 +1,98 @@
+{
+  "development_source_sha256": {
+    "dscript/train/human.ppi.qrels.seq.train.csv": "86c5134846df36df17455500154eab6049cd07250c79d6d263afcb5dcb6bf5fd",
+    "dscript/val/human.ppi.qrels.seq.test.csv": "abb126f34f617fdc4c956e1f056df5cb0921ab3c12d6f0d87948411d34a7b9f3",
+    "pplm/human.corrected.tsv": "a641cda7002ad231f8fef848ddc44bacf92e676687740a352fda9f712dcbd89c",
+    "tuna/seqs/human.fasta": "ff027c405225204c9c3469ee2aa6dee807253a00af96936f4776e3580319cb14",
+    "tuna/pairs/human_train.tsv": "a51caf0b590decf96911b09d1e2cc6afc9a9d669d4e67d8bb3c2f1c94e16cd0b",
+    "tuna/pairs/human_test.tsv": "19498f9761e9cb5645799f9e4e36f18b3abe7d2b015bf50b4a78d53283fe8f53",
+    "logo-development/proteins.fasta": "00079c508f465c95937200119c9ee19b1f0fa7f9309170e5d2e740c4045d11cd",
+    "logo-development/human_train_clean.csv": "e5cf5ad0eb724494a1183350850700db5356e0d39a1138bfbe7794f936253670",
+    "logo-development/human_validation_selection.csv": "1584e92eb5e4c45984c689fe17158b1548a323084631108e1fa2d84825907d32",
+    "logo-development/human_validation_calibration.csv": "13805839bdcb6a7a6ad86e441489036d60102022df713121e8fedf1b948f8aeb",
+    "raft/train.parquet": "cb1c6d26a723d6ab4eb81887699e90b407e1977eda3e92ba3154e53f792cf262",
+    "raft/val.parquet": "e8ed6b0ccaa52122b35b6719dbd48c15f4aeeface5368a486327d825a27fe209"
+  },
+  "development": {
+    "ours + plm-interact": {
+      "source_rows": {
+        "dscript/train/human.ppi.qrels.seq.train.csv": {
+          "rows": 421792,
+          "rows_with_both_endpoints_in_evaluation": 316314
+        },
+        "dscript/val/human.ppi.qrels.seq.test.csv": {
+          "rows": 52725,
+          "rows_with_both_endpoints_in_evaluation": 39411
+        }
+      },
+      "additional_exact_prefix": 1024,
+      "reference_endpoints": 15631,
+      "matched_endpoints": 13225,
+      "matched_pairs": 355601
+    },
+    "pplm-ppi": {
+      "source_rows": {
+        "pplm/human.corrected.tsv": {
+          "rows": 474085,
+          "rows_with_both_endpoints_in_evaluation": 355380
+        }
+      },
+      "additional_exact_prefix": null,
+      "reference_endpoints": 15631,
+      "matched_endpoints": 13225,
+      "matched_pairs": 355588
+    },
+    "logoppi": {
+      "source_rows": {
+        "logo-development/human_train_clean.csv": {
+          "rows": 421312,
+          "rows_with_both_endpoints_in_evaluation": 315930
+        },
+        "logo-development/human_validation_selection.csv": {
+          "rows": 26317,
+          "rows_with_both_endpoints_in_evaluation": 19719
+        },
+        "logo-development/human_validation_calibration.csv": {
+          "rows": 13158,
+          "rows_with_both_endpoints_in_evaluation": 9753
+        }
+      },
+      "additional_exact_prefix": 800,
+      "reference_endpoints": 15631,
+      "matched_endpoints": 13225,
+      "matched_pairs": 345686
+    },
+    "raftppi": {
+      "source_rows": {
+        "raft/train.parquet": {
+          "rows": 134383,
+          "rows_with_both_endpoints_in_evaluation": 134383
+        },
+        "raft/val.parquet": {
+          "rows": 14931,
+          "rows_with_both_endpoints_in_evaluation": 14931
+        }
+      },
+      "additional_exact_prefix": 1024,
+      "reference_endpoints": 10456,
+      "matched_endpoints": 10458,
+      "matched_pairs": 149358
+    },
+    "proteomelm-ppi": {
+      "source_rows": {
+        "tuna/pairs/human_train.tsv": {
+          "rows": 421792,
+          "rows_with_both_endpoints_in_evaluation": 316314
+        },
+        "tuna/pairs/human_test.tsv": {
+          "rows": 52725,
+          "rows_with_both_endpoints_in_evaluation": 39411
+        }
+      },
+      "additional_exact_prefix": null,
+      "reference_endpoints": 15631,
+      "matched_endpoints": 13225,
+      "matched_pairs": 355601
+    }
+  }
+}

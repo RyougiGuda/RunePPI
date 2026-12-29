@@ -1,0 +1,110 @@
+{
+  "development": {
+    "dscript/train/human.ppi.qrels.seq.train.csv": {
+      "url": "https://huggingface.co/datasets/danliu1226/cross_species_benchmarking/resolve/19dbed25184466fda5341b5ba70c2560ade1bf85/train/human.ppi.qrels.seq.train.csv",
+      "sha256": "86c5134846df36df17455500154eab6049cd07250c79d6d263afcb5dcb6bf5fd"
+    },
+    "dscript/val/human.ppi.qrels.seq.test.csv": {
+      "url": "https://huggingface.co/datasets/danliu1226/cross_species_benchmarking/resolve/19dbed25184466fda5341b5ba70c2560ade1bf85/val/human.ppi.qrels.seq.test.csv",
+      "sha256": "abb126f34f617fdc4c956e1f056df5cb0921ab3c12d6f0d87948411d34a7b9f3"
+    },
+    "pplm/human.corrected.tsv": {
+      "url": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/human.corrected.tsv",
+      "sha256": "a641cda7002ad231f8fef848ddc44bacf92e676687740a352fda9f712dcbd89c"
+    },
+    "tuna/seqs/human.fasta": {
+      "url": "https://raw.githubusercontent.com/Wang-lab-UCSD/TUnA/b5bda8fee261a4f27821738db995cf5883dcd133/data/raw/xspecies/seqs/human.fasta",
+      "sha256": "ff027c405225204c9c3469ee2aa6dee807253a00af96936f4776e3580319cb14"
+    },
+    "tuna/pairs/human_train.tsv": {
+      "url": "https://raw.githubusercontent.com/Wang-lab-UCSD/TUnA/b5bda8fee261a4f27821738db995cf5883dcd133/data/raw/xspecies/pairs/human_train.tsv",
+      "sha256": "a51caf0b590decf96911b09d1e2cc6afc9a9d669d4e67d8bb3c2f1c94e16cd0b"
+    },
+    "tuna/pairs/human_test.tsv": {
+      "url": "https://raw.githubusercontent.com/Wang-lab-UCSD/TUnA/b5bda8fee261a4f27821738db995cf5883dcd133/data/raw/xspecies/pairs/human_test.tsv",
+      "sha256": "19498f9761e9cb5645799f9e4e36f18b3abe7d2b015bf50b4a78d53283fe8f53"
+    },
+    "logo-development/proteins.fasta": {
+      "url": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/proteins.fasta",
+      "sha256": "00079c508f465c95937200119c9ee19b1f0fa7f9309170e5d2e740c4045d11cd"
+    },
+    "logo-development/human_train_clean.csv": {
+      "url": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/human_train_clean.csv",
+      "sha256": "e5cf5ad0eb724494a1183350850700db5356e0d39a1138bfbe7794f936253670"
+    },
+    "logo-development/human_validation_selection.csv": {
+      "url": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/human_validation_selection.csv",
+      "sha256": "1584e92eb5e4c45984c689fe17158b1548a323084631108e1fa2d84825907d32"
+    },
+    "logo-development/human_validation_calibration.csv": {
+      "url": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/human_validation_calibration.csv",
+      "sha256": "13805839bdcb6a7a6ad86e441489036d60102022df713121e8fedf1b948f8aeb"
+    },
+    "raft/train.parquet": {
+      "url": "https://huggingface.co/datasets/andyjzhao/ppi_dscript/resolve/62860a3ca1d51ae8d10e0605d102e92d40e04df9/data/train-00000-of-00001.parquet",
+      "sha256": "cb1c6d26a723d6ab4eb81887699e90b407e1977eda3e92ba3154e53f792cf262"
+    },
+    "raft/val.parquet": {
+      "url": "https://huggingface.co/datasets/andyjzhao/ppi_dscript/resolve/62860a3ca1d51ae8d10e0605d102e92d40e04df9/data/val-00000-of-00001.parquet",
+      "sha256": "e8ed6b0ccaa52122b35b6719dbd48c15f4aeeface5368a486327d825a27fe209"
+    }
+  },
+  "human": {
+    "human.fasta": {
+      "url": "https://raw.githubusercontent.com/AndyJZhao/RaftPPI/5dc6c348ee507fd4b4b2ebfbc68e6541cc119b32/data/human_swissprot_oneliner.fasta",
+      "sha256": "bdead5d21bbd2fccb1b50908ab4fbb978e82f57dfeceb604dfaccd0526e9e401"
+    },
+    "hgnc.tsv": {
+      "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+      "sha256": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed"
+    },
+    "HI-union.tsv": {
+      "url": "https://interactome-atlas.org/data/HI-union.tsv",
+      "sha256": "01ae99dac8deacfd34be74f37574062506068914b85ad2b83320028610c3c3fd"
+    },
+    "Lit-BM.tsv": {
+      "url": "https://interactome-atlas.org/data/Lit-BM.tsv",
+      "sha256": "f39c9c4b8a372286c3eca77d0ff651d837a643d32235eae866daae082663391d"
+    }
+  },
+  "yeast": {
+    "ValBin-24.tsv": {
+      "url": "https://raw.githubusercontent.com/CCSB-DFCI/ai-interactome-experimental-assessment/fb05ab3ca2cc0fcaf402bb0df568e95a5158178b/supplementary_tables/ValBin-24.tsv",
+      "sha256": "43e6720168ef75b4b761071a7d9ee7c10d71b0b9cabc569460f71f2f85d1758b"
+    },
+    "YeRI.tsv": {
+      "url": "https://raw.githubusercontent.com/CCSB-DFCI/ai-interactome-experimental-assessment/fb05ab3ca2cc0fcaf402bb0df568e95a5158178b/supplementary_tables/YeRI.tsv",
+      "sha256": "06670d1f41ee62be7664c5e93d989754bb1b2a2d8affba33f8dc0e8d4c8b67f8"
+    },
+    "sgd.gz": {
+      "url": "https://downloads.yeastgenome.org/sequence/S288C_reference/orf_protein/orf_trans_all.fasta.gz",
+      "sha256": "17e8b47e1ae23178c6000fbc4ab548f102d1b250ef9dff5d811feb3f03dd2c5b"
+    }
+  },
+  "fly": {
+    "fbgn.tsv.gz": {
+      "url": "https://s3ftp.flybase.org/releases/FB2022_02/precomputed_files/genes/fbgn_annotation_ID_fb_2022_02.tsv.gz",
+      "sha256": "566d7f98be4f764e5d1efff3584846397d2600e8ce353a47dc8a7e9133fe9ac3"
+    },
+    "fly.fasta.gz": {
+      "url": "https://s3ftp.flybase.org/genomes/Drosophila_melanogaster/dmel_r6.45_FB2022_02/fasta/dmel-all-translation-r6.45.fasta.gz",
+      "sha256": "ccfd51492349e681fa98454570b5c49ee7a85bac0c46553f779ead6f7234a969"
+    },
+    "gene_info.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Invertebrates/Drosophila_melanogaster.gene_info.gz",
+      "sha256": "00126c6c8987b838b0e3573a561db6fe2aeefbf082b936c4fcb27c5d640eca59"
+    },
+    "FlyBi-S5.xlsx": {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-023-37876-0/MediaObjects/41467_2023_37876_MOESM8_ESM.xlsx",
+      "sha256": "03ee17d47bfb83ccd5206adfd3605f1dd54596736dbb483b2944b797a043c0f1"
+    },
+    "LitBM-S3.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10105736.1/41467_2023_37876_MOESM6_ESM.xlsx",
+      "sha256": "b7d772d928566825172f8e6d25e34f36bc25b698e90a00f549508264a79d93b4"
+    },
+    "MIST_fly.zip": {
+      "url": "https://fgrtools.hms.harvard.edu/MIST/downloads.jsp",
+      "sha256": "ad5ec6448a6a1f1c1a4c74db78b9a0e0f21f2942986e96a1769aacda0baeee6a"
+    }
+  }
+}

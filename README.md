@@ -2,9 +2,9 @@
 
 **Learning to rank protein pairs for efficient proteome-wide interaction screening**
 
-RunePPI (**R**anking with **Un**labeled **E**xamples for protein–protein interaction screening) prioritizes protein pairs for follow-up when only a fraction of the proteome can be examined. It uses amino acid sequences as input.
+RunePPI ranks protein pairs for follow-up using amino acid sequences alone. It can produce a single shortlist across a proteome or retrieve candidate partners for an individual protein.
 
-The model encodes each protein once with a shared ESM-2 encoder. It averages normalized residue vectors and scores pairs with a symmetric query–key head. During training, the model periodically retrieves high-scoring unlabeled partners from the training catalog. A separate ranking term compares them with known partners. The same scoring function produces a global shortlist and per-protein partner rankings.
+The model encodes each protein independently with a shared ESM-2 encoder. It averages normalized residue vectors and scores pairs with a symmetric query–key (QK) head. During training, the current QK scores identify high-scoring unlabeled partners across the training catalog. Two ranking terms compare known partners with labeled negatives and mined candidates, respectively. At inference, the same QK head scores all pairs by matrix multiplication.
 
 ![RunePPI shared encoder, symmetric matching and dynamic candidate selection](figures/fig1.svg)
 
@@ -16,19 +16,22 @@ The model encodes each protein once with a shared ESM-2 encoder. It averages nor
 | Yeast | 21,975,135 | 11,288 | 2,297.3 ± 133.2 | 2,014 (LoGoPPI) |
 | Fly | 95,419,917 | 10,916 | 450.7 ± 36.6 | 294 (LoGoPPI) |
 
-Each model ranks the same eligible pairs within a species. The counts measure recovery of documented interactions. Other candidates are incompletely labeled. See [Table 1](results/tables/table_1.csv) for all retrieval baselines and [Table S3](results/tables/table_S3.csv) for coverage.
+Each model ranks the same eligible pairs within a species. H@K counts documented interactions recovered among the top K pairs. RunePPI results are means and sample standard deviations across three independently ranked runs. See [Table 1](results/tables/table_1.csv) for the three main budgets and [Table S1](results/tables/table_S1.csv) for the extended human results.
+
+For the human proteome, RunePPI recovered 902 known interactions with **33,875 pairs** on average, a 66.1% shorter list than the 100,000-pair LoGoPPI reference ([Table S2](results/tables/table_S2.csv)). The top 100,000 RunePPI pairs covered 9,863 distinct proteins on average ([Table 2](results/tables/table_2.csv)). The separate single-GPU timing run took 272.04 seconds for seed 42 ([Table 3](results/tables/table_3.csv)).
 
 ## Start here
 
 | Goal | Entry point |
 | --- | --- |
-| Inspect the six main tables and five supplementary tables | [Results](results/README.md) |
+| Inspect the eight main tables, seven supplementary tables and per-run statistics | [Results](results/README.md) |
+| Run a small CPU example without pretrained weights | [Offline example](#offline-example) |
 | Find input revisions and train a model | [Training](training/README.md) |
-| Check selected weights and benchmark populations | [Reference fingerprints](evaluation/reference.json) |
-| Compute retrieval and classification metrics | [Evaluation](evaluation/README.md) |
-| Inspect the vector figures and their data | [Figures](figures/README.md) |
+| Reconstruct screening panels and evaluate retrieval and classification | [Evaluation](evaluation/README.md) |
+| Recompute protein coverage and endpoint concentration | [Shortlist analysis](analysis/README.md) |
+| Inspect all four vector figures and reproduce the plots | [Figures](figures/README.md) |
 
-The internal run ID `g2` identifies RunePPI in the archived checkpoints. The D-SCRIPT runs use seeds 42, 43 and 44 with checkpoints selected at 16,000, 14,000 and 15,200 updates. Retrieval metrics are computed separately and averaged across runs. The three ablations and the separately trained Bernett Gold model each use seed 42. The hardware benchmark measures one seed in a separate run.
+The internal run ID `g2` identifies RunePPI in the archived checkpoints. D-SCRIPT validation selected steps 16,000, 14,000 and 15,200 for seeds 42, 43 and 44. The three ablations and the separately trained Bernett Gold model each use seed 42. [Checkpoint records](results/checkpoints.json) give the selection criteria and SHA-256 fingerprints.
 
 ## Check the reported results offline
 
@@ -39,18 +42,23 @@ python results/verify.py
 python figures/render.py --check
 ```
 
-These commands check aggregate consistency and the two data-driven SVG figures. They require no GPU or checkpoint. The architecture schematic is a standalone SVG.
+These commands check the reported aggregates, figure inputs and SVGs using the Python standard library. They require no GPU, checkpoint or external dataset.
 
-## Screen a catalog
+## Offline example
 
 Install the packages in [requirements.txt](requirements.txt) in a dedicated environment with a suitable PyTorch build. The reference training runs used PyTorch 2.8.0 with CUDA 12.8.
 
 ```bash
 python -m pip install -r requirements.txt
+python -m examples.demo --out runs/demo
 python -m unittest discover
 ```
 
-For an end-to-end CPU test without downloads, run `TINY_ESM=1 python -m unittest discover` in Bash. In PowerShell, set `$env:TINY_ESM='1'` before running the tests. This option uses a randomly initialized one-layer model and four synthetic FASTA records to check the path from scoring to a masked shortlist and a retrieval report.
+The [demo](examples/demo.py) creates a temporary, randomly initialized one-layer ESM on CPU. Four artificial sequences give six distinct pairs. Excluding one pair leaves five rows in `runs/demo/screen/shortlist.tsv`. The evaluation report in `runs/demo/report.json` uses one synthetic positive. The example checks the data flow only. Choose a fresh output directory for each run.
+
+To include the one-layer ESM in the test suite, use `TINY_ESM=1 python -m unittest discover` in Bash or set `$env:TINY_ESM='1'` in PowerShell before running the tests.
+
+## Screen a catalog
 
 Use the checkpoint selected by [training](training/README.md) and the matching ESM-2 tokenizer and configuration. Supply one FASTA record per distinct full sequence with a unique identifier. For the human benchmark, use the ordered evaluation catalog documented in [Evaluation](evaluation/README.md). The raw Swiss-Prot input used during training has a different file fingerprint.
 
@@ -63,8 +71,10 @@ Use a new output directory and set the budget no higher than the eligible pair c
 
 The output includes a ranked `shortlist.tsv`, binary scores, pair indices and input hashes. The shortlist orders ties by pair index. For quantitative evaluation, the [metric implementation](evaluation/metrics.py) takes the expected value under uniform tie breaking. Storage for all scores grows quadratically with the number of sequences.
 
-The timings in `screen.json` are local diagnostics. They include first-use imports and depend on the device and filesystem. [Table 2](results/tables/table_2.csv) reports a separate controlled benchmark of five methods on one GPU.
+For an archived model, add `--verify-checkpoint g2-42` (or the corresponding [run ID](evaluation/reference.json)) to verify the weights, metadata and ESM configuration. A newly trained model has its own fingerprint. The timings in `screen.json` are local diagnostics. [Table 3](results/tables/table_3.csv) reports a separate wall-clock benchmark of five methods on one NVIDIA RTX PRO 6000 Blackwell Max-Q GPU (250 W).
 
-## Data and code availability
+## Availability, citation and license
 
-This checkout contains portable research code and aggregate data. Full training and evaluation require separately obtained model files, source datasets and prepared benchmark panels. The external baseline implementations, raw predictions, training checkpoints and original cluster orchestration are excluded. See the individual guides for provenance, verification and scope.
+This repository includes training, screening and evaluation code, aggregate results and figure data. To run RunePPI on a new catalog, first [train a checkpoint](training/README.md#running). To reconstruct the reference panels, obtain the [evaluation sources](evaluation/sources.json). The repository excludes trained weights, third-party model implementations, source datasets and full score vectors.
+
+Use [CITATION.cff](CITATION.cff) to cite the software and record the commit used in your analysis. The [MIT License](LICENSE) applies to the original RunePPI software and accompanying documentation. Third-party software, datasets and model weights retain their own terms.

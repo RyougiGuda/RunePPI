@@ -1,0 +1,162 @@
+{
+  "gold": {
+    "filename": "test-00000-of-00001.parquet",
+    "source": "https://huggingface.co/datasets/andyjzhao/ppi_gold/tree/c148d4e8f7a39c6ccccf16efc418e50dc96688a0",
+    "source_sha256": "358094d1263746064881a990824ec17ded0cec02f45a3d122c5b269fe8f20c44",
+    "order_sha256": "b3bf805db8627e2d4962a8555df686357d88970a7012bb6024f211e1ae985986"
+  },
+  "five": {
+    "mouse": {
+      "labels": "mouse_test.corrected.tsv",
+      "label_source": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/mouse_test.corrected.tsv",
+      "sequence_source": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/test/mouse.fasta",
+      "rows_sha256": "60cd6e86e110d6dfec163052635cebd67c5706e528219626a13bb9e9432e5893",
+      "complete_sha256": "13844e288088446b01ae26fc25ecea7d613624c6b092af0e1c03979f9c8b37ec",
+      "excluded_rows": {
+        "development_pair": 81,
+        "same_label_duplicate": 33,
+        "conflict": 2
+      },
+      "cohorts": {
+        "common": {
+          "positives": 4916,
+          "negatives": 49967
+        },
+        "entity_new": {
+          "positives": 3983,
+          "negatives": 48175
+        },
+        "sequence_distant": {
+          "positives": 8,
+          "negatives": 835
+        }
+      }
+    },
+    "fly": {
+      "labels": "fly_test.coorrected.tsv",
+      "label_source": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/fly_test.coorrected.tsv",
+      "sequence_source": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/test/fly.fasta",
+      "rows_sha256": "61283e45e5a895e4b96bacb787ad7dcb8972c86e3ac26c073350c488be711f61",
+      "complete_sha256": "4805bd5482f6e72ea5299f47ec89dd08744128c4da2a35eb65723d471af82bbb",
+      "excluded_rows": {
+        "same_label_duplicate": 73,
+        "conflict": 2
+      },
+      "cohorts": {
+        "common": {
+          "positives": 4998,
+          "negatives": 49920
+        },
+        "entity_new": {
+          "positives": 4996,
+          "negatives": 49781
+        },
+        "sequence_distant": {
+          "positives": 1120,
+          "negatives": 29210
+        }
+      }
+    },
+    "worm": {
+      "labels": "worm_test.corrected.tsv",
+      "label_source": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/worm_test.corrected.tsv",
+      "sequence_source": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/test/worm.fasta",
+      "rows_sha256": "17c1476752b14dc496b0a25cd9ca5f4dc89012b881b0e1dd067c2f0c2646735c",
+      "complete_sha256": "cef6492c6a064e8c14ae9f4268ccd312188edf950ff1af4168633708817f3589",
+      "excluded_rows": {
+        "same_label_duplicate": 35,
+        "conflict": 2
+      },
+      "cohorts": {
+        "common": {
+          "positives": 4992,
+          "negatives": 49967
+        },
+        "entity_new": {
+          "positives": 4992,
+          "negatives": 49967
+        },
+        "sequence_distant": {
+          "positives": 1390,
+          "negatives": 38218
+        }
+      }
+    },
+    "yeast": {
+      "labels": "yeast_test.corrected.tsv",
+      "label_source": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/yeast_test.corrected.tsv",
+      "sequence_source": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/test/yeast.fasta",
+      "rows_sha256": "f29bc8cf13371f99de4f45c735e03d4ee3dafebb7a242937cb64c316102374dc",
+      "complete_sha256": "051b61d204d4f1b24d285afe31d70caaf0aafd344efe0221a70d2499a5fee4f8",
+      "excluded_rows": {
+        "same_label_duplicate": 22,
+        "conflict": 2
+      },
+      "cohorts": {
+        "common": {
+          "positives": 4984,
+          "negatives": 49955
+        },
+        "entity_new": {
+          "positives": 4984,
+          "negatives": 49955
+        },
+        "sequence_distant": {
+          "positives": 2325,
+          "negatives": 39237
+        }
+      }
+    },
+    "ecoli": {
+      "labels": "ecoli_test.corrected.tsv",
+      "label_source": "https://raw.githubusercontent.com/junliu621/PPLM/1267db4592703095b889cc22da6cf1796ce038b5/data/ppi/ecoli_test.corrected.tsv",
+      "sequence_source": "https://huggingface.co/netbiolab/LoGoPPI-Cross-species/resolve/6d616a76c4a87118d98220eef833fefcca54456a/data/test/ecoli.fasta",
+      "rows_sha256": "04d7e17024446921d404066ed137b7aade8cf3bc84c5fc196458ab847c0b3bab",
+      "complete_sha256": "80ae217972006d294f8343c33291c4df559c2e1dc749c99786b015aa9c741fc1",
+      "excluded_rows": {
+        "conflict": 2,
+        "same_label_duplicate": 5
+      },
+      "cohorts": {
+        "common": {
+          "positives": 1999,
+          "negatives": 16226
+        },
+        "entity_new": {
+          "positives": 1999,
+          "negatives": 16226
+        },
+        "sequence_distant": {
+          "positives": 1763,
+          "negatives": 15425
+        }
+      }
+    }
+  },
+  "alignment": {
+    "query_sha256": "e9d0c6830a17f3539b588f691b0454e63693c9a6431686052bfcf17355062a99",
+    "reference_sha256": "5efe85a2ce0bb4be1b2571aaa6cfd0b3d1948dc10040c06573a4f734c6b1ce90",
+    "binary_sha256": "b7ef6e0e33df5dd4fa9cf988cbd8b4988c11a3a1255d2c377f13e1bb40c157fb",
+    "arguments": [
+      "--threads",
+      "8",
+      "-s",
+      "7.5",
+      "--alignment-mode",
+      "3",
+      "--max-seqs",
+      "5000",
+      "--min-seq-id",
+      "0.4",
+      "-c",
+      "0.8",
+      "--cov-mode",
+      "0",
+      "-e",
+      "100000",
+      "--format-output",
+      "query,target,pident,qcov,tcov"
+    ],
+    "version": "8cc5ce367b5638c4306c2d7cfc652dd099a4643f"
+  }
+}

@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="7in" height="3.26271in" viewBox="0 0 1180 550" stroke-linejoin="round">
-<title>RunePPI protein interaction retrieval with dynamic candidate mining</title>
+<title>Protein interaction retrieval with dynamic candidate mining</title>
 <desc>One shared ESM-2 independently encodes sequences x_i and x_j. Separate mean pooling gives z_i and z_j, each passed through the same pair of projections. The two cross-protein dot products are averaged. The current symmetric QK score is used to rank the training catalog every 400 steps for each query. Sample 8 candidates from eligible ranks 21 to 200. Both losses update the encoder and projections at every step. The same scoring rule supports two retrieval tasks. Illustrative values.</desc>
+<style>
+text[font-family="Arial"] { font-family: Arial, "Liberation Sans", Helvetica, sans-serif }
+text[font-family="Cambria Math"] { font-family: "Cambria Math", "STIX Two Math", "DejaVu Serif", serif }
+text[font-family="Courier New"] { font-family: "Courier New", "Liberation Mono", monospace }
+text[font-family="Times New Roman"] { font-family: "Times New Roman", "Liberation Serif", Times, serif }
+</style>
 <rect x="0" y="0" width="1180" height="550" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.25"/>
 <polyline points="822.000,11.000 822.000,143.000" fill="none" stroke="#A4ACB2" stroke-width="1.1"/>
 <polyline points="822.000,167.000 822.000,537.000" fill="none" stroke="#A4ACB2" stroke-width="1.1"/>
@@ -244,12 +250,12 @@
 <polyline points="181.000,374.000 165.200,374.000" fill="none" stroke="#262F37" stroke-width="1.65"/>
 <polygon points="158.000,374.000 166.000,370.320 166.000,377.680" fill="#262F37" stroke="none" stroke-width="0"/>
 <rect x="12" y="349" width="144" height="50" rx="2.5" fill="#FFFFFF" stroke="#262F37" stroke-width="1.4"/>
-<text x="31.979" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
-<text x="46.397" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">A</text>
-<text x="62.183" y="380.000" font-family="Times New Roman" font-size="24" font-style="normal" font-weight="normal" fill="#000000">+</text>
-<text x="79.718" y="380.000" font-family="Times New Roman" font-size="24" font-style="normal" font-weight="normal" fill="#000000">0.2</text>
-<text x="110.718" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
-<text x="125.136" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">B</text>
+<text x="41.479" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="55.897" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">A</text>
+<text x="71.683" y="380.000" font-family="Times New Roman" font-size="24" font-style="normal" font-weight="normal" fill="#000000">+</text>
+<text x="89.218" y="380.000" font-family="Times New Roman" font-size="24" font-style="italic" font-weight="normal" fill="#000000">λ</text>
+<text x="101.218" y="380.000" font-family="Cambria Math" font-size="24" font-style="normal" font-weight="normal" fill="#000000">ℒ</text>
+<text x="115.636" y="385.520" font-family="Times New Roman" font-size="16.32" font-style="normal" font-weight="normal" fill="#000000">B</text>
 <polyline points="84.000,349.000 84.000,186.000 163.000,186.000 163.000,163.700" fill="none" stroke="#306998" stroke-width="2" stroke-dasharray="6 4"/>
 <polygon points="163.000,156.000 166.910,164.500 159.090,164.500" fill="#306998" stroke="none" stroke-width="0"/>
 <text x="99.000" y="220.000" font-family="Arial" font-size="18" font-style="normal" font-weight="bold" fill="#000000">Every step</text>

@@ -1,0 +1,8 @@
+Method,Backbone,Size,Human D-SCRIPT split,Pairs,Training objective
+RaftPPI,ESM-2,8M,Bernett et al. split,"134,383",BCE with adaptive negative weights
+LoGoPPI,ESM-2,650M,Cleaned split,"421,312",Class-weighted BCE
+ProteomeLM-PPI,ESM-C + ProteomeLM-S,600M + 36.9M,TUnA split,"421,792",BCE
+Frozen ESM-2,ESM-2,650M,—,—,No PPI supervision
+PLM-interact,ESM-2,650M,Public split,"421,792",Classification + masked language modeling
+PPLM-PPI,PPLM,650M,Corrected pool,"474,085*",BCE
+RunePPI,ESM-2,650M,Public split,"421,792",Supervised and auxiliary ranking

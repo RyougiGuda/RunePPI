@@ -1,6 +1,7 @@
-Variant,Five AP (%),Human R@10 (%),Human H@10K,Human H@100K,Yeast H@100K,Fly H@100K
-Supervised only,82.38,2.06,225,983,"1,674",239
-Random + QK,84.29,2.63,298,"1,305","2,072",362
-Mined + cosine,75.56,3.66,45,512,"1,750",483
-Mined + QK (RunePPI),84.82,4.09,362,"1,736","2,297.3",450.7
-RunePPI SD,0.24,0.11,4.6,60.8,133.2,36.6
+Method,Five AP (%),Five AUROC (%),Gold AP (%),Gold AUROC (%)
+RaftPPI,52.53,84.87,68.57,68.68
+LoGoPPI,84.47,95.68,68.43,70.15
+ProteomeLM-PPI,80.43,95.62,71.97,72.16
+PLM-interact,83.57,95.26,69.12,70.10
+PPLM-PPI,84.72,95.76,—,—
+RunePPI,84.82,95.71,69.88,70.40

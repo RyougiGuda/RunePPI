@@ -1,6 +1,6 @@
-Method,Entity-new H@10K,Entity-new H@100K,Entity-new R@10 (%),Sequence-distant H@10K,Sequence-distant H@100K,Sequence-distant R@10 (%)
-RaftPPI,16,45,6.42,8,22,10.87
-LoGoPPI,13,90,11.36,9,37,17.36
-ProteomeLM-PPI,32,82,10.87,18,43,17.97
-Frozen ESM-2,16,48,7.85,13,28,17.41
-RunePPI,48.3,102.3,13.53,21.3,46.0,18.25
+Method,Load (s),Encode (s),Score (s),Top K (s),Total (s)
+RaftPPI,3.08,49.18,6.40,2.48,61.15
+RunePPI seed 42,9.34,254.63,6.18,1.90,272.04
+Frozen ESM-2,0.98,262.46,10.59,2.71,276.74
+ProteomeLM-PPI,2.35,610.14,160.72,2.27,775.48
+LoGoPPI,9.36,249.31,"8,699.76",2.81,"8,961.25"

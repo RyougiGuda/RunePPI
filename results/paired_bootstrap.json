@@ -2,7 +2,7 @@
   "population": "Common human queries with at least one known partner",
   "unit": "percentage points",
   "models": [
-    "g2-42",
+    "RunePPI-42",
     "logoppi"
   ],
   "direction": "RunePPI seed 42 minus LoGoPPI",

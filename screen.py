@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from evaluation.metrics import pack
-from evaluation.utils import check, sha, write_json
+from evaluation.utils import REFERENCE, check, sha, write_json
 
 
 def select(scores, blocked, count):
@@ -41,19 +41,21 @@ def save(path, values):
         os.fsync(fh.fileno())
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fasta', type=Path, required=True)
-    parser.add_argument('--checkpoint', type=Path, required=True)
-    parser.add_argument('--model-dir', type=Path, required=True)
+    parser.add_argument('--fasta', type=Path, required=True, help='Ordered FASTA or FASTA.gz catalog')
+    parser.add_argument('--checkpoint', type=Path, required=True, help='Selected best-step-*.pt')
+    parser.add_argument('--model-dir', type=Path, required=True, help='Local ESM-2 config and tokenizer')
+    parser.add_argument('--verify-checkpoint', choices=REFERENCE['checkpoints'],
+                        help='Require the exact archived checkpoint and ESM-2 configuration')
     parser.add_argument('--out', type=Path, required=True, help='New output folder')
     parser.add_argument('--exclude', type=Path, help='NPZ file with a sorted int64 blocked array')
     parser.add_argument('--top', type=int, default=100_000)
     parser.add_argument('--device', choices=['cpu', 'cuda:0'], default='cuda:0')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     import torch
-    from evaluation.score import load, read_fasta, vectors, score_packed
+    from evaluation.score import checkpoint_digest, load, read_fasta, vectors, score_packed
 
     sequences = read_fasta(args.fasta)
     opener = gzip.open if args.fasta.suffix == '.gz' else open
@@ -67,6 +69,8 @@ def main():
         with np.load(args.exclude, allow_pickle=False) as source:
             blocked = pack(n, source['blocked'])
     check(0 < args.top <= total - len(blocked), 'Set --top between 1 and the eligible pair count')
+    check(not args.out.exists(), 'Choose a new output directory')
+    digest = checkpoint_digest(args.checkpoint, args.model_dir, args.verify_checkpoint)
     args.out.mkdir(parents=True, exist_ok=False)
     gpu = args.device.startswith('cuda')
     torch.set_num_threads(4)
@@ -82,7 +86,7 @@ def main():
 
     with torch.inference_mode():
         t0 = mark()
-        net = load(args.checkpoint, args.model_dir, args.device)
+        net = load(args.checkpoint, args.model_dir, args.device, args.verify_checkpoint)
         t1 = mark()
         q, k = vectors(net, sequences)
         t2 = mark()
@@ -106,7 +110,7 @@ def main():
             writer.writerow([rank, names[a], names[b], float(value)])
     write_json(args.out / 'scores.json', dict(
         net.identity, mode='retrieval', fasta_sha256=sha(args.fasta),
-        checkpoint_sha256=sha(args.checkpoint), scores_sha256=sha(score_file),
+        checkpoint_sha256=digest, scores_sha256=sha(score_file),
         proteins=n, pairs=total, torch=str(torch.__version__), device=args.device))
     write_json(args.out / 'screen.json', dict(
         proteins=n, candidates=total-len(blocked), top=args.top, ties_at_cutoff=width,

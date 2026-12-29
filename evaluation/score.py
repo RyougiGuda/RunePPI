@@ -40,7 +40,19 @@ def read_fasta(path):
     return sequences
 
 
-def load(checkpoint, model_dir, device="cuda:0"):
+def checkpoint_digest(checkpoint, model_dir, reference=None):
+    """Check the original files before loading any archived model."""
+    digest = sha(checkpoint)
+    if reference:
+        from training.data import verify_model
+
+        ref = REFERENCE["checkpoints"][reference]
+        check(digest == ref["checkpoint_sha256"], "Checkpoint fingerprint mismatch")
+        verify_model(model_dir, include_pretrained_weights=False)
+    return digest
+
+
+def load(checkpoint, model_dir, device="cuda:0", reference=None):
     """Load a best-step checkpoint from the training package."""
     from transformers import EsmConfig, EsmModel
     from training.model import Retriever, make_metric
@@ -56,6 +68,9 @@ def load(checkpoint, model_dir, device="cuda:0"):
     check(cfg.hidden_size == 1280, "Expected ESM-2 650M")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     identity = {k: state[k] for k in ("dataset", "arm", "seed", "step")}
+    if reference:
+        ref = REFERENCE["checkpoints"][reference]
+        check(all(identity[k] == ref[k] for k in identity), "Checkpoint metadata mismatch")
     check(identity["arm"] in ("g2", "cosine", "supervised_only", "random_weak"),
           "Unrecognized checkpoint arm")
     model = Retriever(EsmModel(cfg, add_pooling_layer=False)).float()
@@ -138,17 +153,9 @@ def main():
     stamp = args.out.with_suffix(".json")
     check(args.out.suffix == ".npy" and not args.out.exists() and not stamp.exists(),
           "Provide an unused .npy output and .json sidecar path")
-    digest = sha(args.checkpoint)
-    if args.verify_checkpoint:
-        from training.data import verify_model
-
-        ref = REFERENCE["checkpoints"][args.verify_checkpoint]
-        check(digest == ref["checkpoint_sha256"], "Checkpoint fingerprint mismatch")
-        verify_model(args.model_dir, include_pretrained_weights=False)
+    digest = checkpoint_digest(args.checkpoint, args.model_dir, args.verify_checkpoint)
     sequences = read_fasta(args.fasta)
-    net = load(args.checkpoint, args.model_dir, args.device)
-    if args.verify_checkpoint:
-        check(all(net.identity[k] == ref[k] for k in net.identity), "Checkpoint metadata mismatch")
+    net = load(args.checkpoint, args.model_dir, args.device, args.verify_checkpoint)
     metadata = dict(net.identity, checkpoint_sha256=digest, fasta_sha256=sha(args.fasta),
                     proteins=len(sequences), torch=str(torch.__version__), device=args.device)
     if args.pairs:

@@ -9,7 +9,33 @@ These are tested versions and do not specify the historical GPU environment.
 ```bash
 python -m unittest evaluation.test_metrics
 python -m unittest evaluation.test_score
+python -m unittest evaluation.test_prepare
 ```
+
+## Prepare a reference screening panel
+
+Install NumPy and PyArrow for this step. Obtain the source files listed in
+[sources.json](sources.json) from their providers, subject to their terms. Stage each
+file as `data/raw/<group>/<key>`, preserving subdirectories in the key. Each run
+needs the 12 files in `development` and the files for the selected species. For
+example, the human run expects `data/raw/development/raft/train.parquet`,
+`data/raw/human/human.fasta` and the other entries under these two groups.
+For MIST use the fly physical interaction ZIP from the linked download page.
+
+```bash
+python -m evaluation.prepare --raw data/raw --panel human --out data
+python -m evaluation.prepare --raw data/raw --panel yeast --out data
+python -m evaluation.prepare --raw data/raw --panel fly --out data
+```
+
+Each command verifies SHA-256 digests before reading local source data. It rebuilds
+the ordered FASTA, maps positive interactions, removes development exposures of both
+classes and checks the FASTA and each label array against [reference.json](reference.json).
+On success the command writes a new `<panel>.fasta` and `<panel>.npz` for the steps
+below. No predictions or model weights are needed to select the panels. Historical
+releases matter. Some links, including HGNC and NCBI gene information, point to
+changing files. If a checksum differs, obtain the matching snapshot before using
+the reference mode. A current download alone may be insufficient.
 
 ## Screen a sequence catalog
 
@@ -97,10 +123,30 @@ matched endpoints. Sequence-distant excludes endpoints with MMseqs2 matches of a
 two masks independently. Each subset induces a new graph on the qualifying proteins,
 then reranks both globally and by query.
 
-The original external data, curated mappings, MMseqs2 masks, third-party model
-implementations and weights are separate inputs. This package starts with prepared
-catalogs and pair indices. The hashes let you check those inputs. They cannot reconstruct
-the exact historical datasets by themselves.
+### Frozen decisions used in panel preparation
+
+* [human_distant.txt](human_distant.txt) lists the 2,038 zero-based indices that
+  passed the historical human MMseqs2 screen. The preparation command checks both the
+  catalog order and the expanded binary mask. It reuses the original screen rather
+  than rerunning the alignments. The original search used `-s 7.5 --alignment-mode 3
+  --max-seqs 5000 --min-seq-id 0.4 -c 0.8 --cov-mode 0 -e 100000`.
+* [fly_decisions.txt](fly_decisions.txt) stores one inclusion bit per reviewed MIST
+  nomination in ascending sequence-index pair order. The builder merges reciprocal
+  MIST records, requires at least one direct method code present in the
+  [Lit-BM-20 supplement](https://www.nature.com/articles/s41467-023-37876-0)
+  and either two eligible codes or two numeric PubMed IDs. It removes pairs already
+  represented in the literature or screen tables, including targeted follow-ups.
+  Before applying the decisions it verifies the digest of all 817 nominations as
+  sorted, tab-separated index pairs with LF endings and no header.
+  The original review counted qualifying binary evidence from at least two distinct
+  publications or two assay families, checking pair and publication matches in
+  BioGRID 5.0.264, FlyBase FB2026_04, IntAct and the authors' MAPPIT supplement.
+  A zero leaves a candidate unlabeled. The 136 accepted additions supplement the
+  FlyBi and Lit-BM-20 union.
+
+The two files preserve the results of the original alignment and evidence review.
+The repository does not redistribute the source datasets, underlying alignment
+records, third-party implementations or model weights.
 
 ## Reading the metrics
 
@@ -118,16 +164,51 @@ arithmetic mean and sample standard deviation. The archive uses `g2` in internal
 
 ## Labeled pair classification
 
+Table 6 uses the releases and cohort checksums in [classification.json](classification.json).
+Store the five corrected PPLM-PPI TSVs and five LoGoPPI test FASTAs together in
+`data/raw/five/`, named as in their original URLs. The fly TSV has the original
+spelling `fly_test.coorrected.tsv`. Include `data/raw/human/human.fasta` and all
+`data/raw/development/` inputs from [sources.json](sources.json) for the common
+exclusion and sequence checks. Gold only needs its pinned
+`data/raw/gold/test-00000-of-00001.parquet`. Use separate new output directories
+to keep the fly and yeast classification FASTAs distinct from the screening catalogs.
+
+```bash
+python -m evaluation.prepare_pairs --panel five --raw data/raw --out data/five
+python -m evaluation.prepare_pairs --panel gold --raw data/raw --out data/gold
+```
+
+Within each species, assign indices by first occurrence of each full sequence.
+Drop every row of a pair with conflicting labels, keep the first occurrence of
+same-label repeats and remove development pairs by the same full-sequence and prefix
+rules used in screening. All three checks use unordered sequence pairs. The retained
+rows preserve their original orientation. The builder checks the combined sequence
+catalog and the ordered rows, including source indices, labels and entity-new flags.
+Only then does it apply the archived MMseqs2 decisions in
+[classification_masks](classification_masks) and verify the full seven-column digest.
+Each digit is one sequence-distant eligibility flag in common-row order. The masks
+were checked against all three archived runs. Gold retains every test row and
+verifies its release, sequence order, pair indices and labels independently.
+
+| Common test rows | Positive | Negative |
+| --- | ---: | ---: |
+| Mouse | 4,916 | 49,967 |
+| Fly | 4,998 | 49,920 |
+| Worm | 4,992 | 49,967 |
+| Yeast | 4,984 | 49,955 |
+| E. coli | 1,999 | 16,226 |
+| Bernett Gold | 26,024 | 26,024 |
+
 Use a separate archive containing `pairs` (rows of zero-based indices) and `labels`
 (one binary value per row). Keep row order, orientations and repeats. Optional
 `entity_new` and `sequence_distant` boolean vectors select **rows** in this mode.
 
 ```bash
 python -m evaluation.score --model-dir models/esm2 \
-  --checkpoint checkpoints/best-step-16000.pt --fasta data/mouse.fasta \
-  --pairs data/mouse-pairs.npz --out runs/mouse-42.npy
+  --checkpoint checkpoints/best-step-16000.pt --fasta data/five/mouse.fasta \
+  --pairs data/five/mouse-pairs.npz --out runs/mouse-42.npy
 python -m evaluation.evaluate --classification --scores runs/mouse-42.npy \
-  --labels data/mouse-pairs.npz --out runs/mouse-42-report.json
+  --labels data/five/mouse-pairs.npz --out runs/mouse-42-report.json
 ```
 
 The five-species result is the equal-weight mean of separate AP and AUROC values for

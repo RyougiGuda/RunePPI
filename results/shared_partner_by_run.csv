@@ -1,0 +1,8 @@
+Method,Shared known,Shared hits,No shared known,No shared hits
+RaftPPI,1493,124.0,69087,295.0
+LoGoPPI,1493,346.0,69087,556.0
+ProteomeLM-PPI,1493,169.0,69087,246.0
+Frozen ESM-2,1493,31.0,69087,459.0
+RunePPI seed 42,1493,606.0,69087,1160.0
+RunePPI seed 43,1493,603.0,69087,1173.0
+RunePPI seed 44,1493,592.0,69087,1074.0

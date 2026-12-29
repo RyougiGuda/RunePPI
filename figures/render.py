@@ -1,4 +1,4 @@
-"""Recreate Figures 2 and 3 from the included summary CSVs."""
+"""Recreate Figures 2 and 3 or check the four manuscript figures."""
 
 import argparse
 import csv
@@ -6,6 +6,12 @@ import math
 from html import escape
 from pathlib import Path
 from statistics import stdev
+from xml.etree import ElementTree
+
+if __package__:
+    from . import training_metrics
+else:
+    import training_metrics
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
@@ -20,7 +26,7 @@ def shortlist():
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 258" '
         'width="960" height="258" font-family="Arial, Helvetica, sans-serif" '
-        'fill="#000"><title>RunePPI shortlist lengths at matched recovery</title>'
+        'fill="#000">'
         '<rect width="960" height="258" fill="#fff"/>'
     ]
 
@@ -66,7 +72,7 @@ def shortlist():
 def screening():
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" role="img" '
-        'aria-label="Human H@100K and end-to-end runtime" viewBox="0 0 900 416" '
+        'aria-label="Human H@100K and single-GPU retrieval time" viewBox="0 0 900 416" '
         'width="900" height="416" font-family="Arial, Helvetica, sans-serif" '
         'font-size="16" fill="#000"><rect width="900" height="416" fill="white"/>'
     ]
@@ -94,7 +100,7 @@ def screening():
         label(x(t), 378, str(t), 16, "middle")
     line(88, 49, 88, 354, width=1.2)
     line(88, 354, 862, 354, width=1.2)
-    label(475, 403, "End-to-end screening time (minutes, log scale)", 16, "middle")
+    label(475, 403, "Single-GPU wall-clock time (min, log scale)", 16, "middle")
     symbols = [
         ("#375ab1", '<circle r="6.2"/>', 15, -7, "start"),
         ("#c44e17", '<path d="M0 -9 L9 0 L0 9 L-9 0Z"/>', 17, -7, "start"),
@@ -127,8 +133,13 @@ def screening():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without writing")
-    parser.add_argument("--out", type=Path, default=HERE)
+    parser.add_argument("--out", type=Path, default=HERE, help="directory for Figures 2 and 3")
     args = parser.parse_args()
+    if args.check:
+        diagram = ElementTree.parse(HERE / "fig1.svg")
+        if "λ" not in diagram.getroot().itertext():
+            raise SystemExit("Missing auxiliary loss coefficient in fig1.svg")
+        print("Verified fig1.svg markup and loss coefficient")
     for name, svg in (("fig2.svg", shortlist()), ("fig3.svg", screening())):
         target = args.out / name
         if args.check:
@@ -139,3 +150,8 @@ if __name__ == "__main__":
             args.out.mkdir(exist_ok=True, parents=True)
             target.write_text(svg, encoding="utf-8")
             print(f"Wrote {name}")
+    if args.check:
+        svg = (HERE / "fig4.svg").read_text(encoding="utf-8")
+        ElementTree.fromstring(svg)
+        training_metrics.check(svg)
+        print("Verified fig4.svg data, summary statistics and annotations")
