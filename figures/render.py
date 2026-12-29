@@ -9,9 +9,9 @@ from statistics import stdev
 from xml.etree import ElementTree
 
 if __package__:
-    from . import training_metrics
+    from . import budget_metrics, training_metrics
 else:
-    import training_metrics
+    import budget_metrics, training_metrics
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
@@ -20,53 +20,6 @@ RESULTS = HERE.parent / "results"
 def rows(name):
     with (RESULTS / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
-
-
-def shortlist():
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 258" '
-        'width="960" height="258" font-family="Arial, Helvetica, sans-serif" '
-        'fill="#000">'
-        '<rect width="960" height="258" fill="#fff"/>'
-    ]
-
-    def label(x, y, value, size=18, anchor="middle", weight="400"):
-        parts.append(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" '
-                     f'fill="#000" font-weight="{weight}">{escape(str(value))}</text>')
-
-    def line(x, y, x2, y2, color="#161616", width=1):
-        parts.append(f'<path d="M{x} {y} L{x2} {y2}" stroke="{color}" stroke-width="{width}"/>')
-
-    def pos(k):
-        return 195 + k * 5.54 / 1000
-
-    label(8, 23, "Species", 18, "start", "bold")
-    label(169, 23, "Target", 18, "end", "bold")
-    label(472, 23, "Candidate pairs needed to reach the target", 18, "middle", "bold")
-    label(843, 23, "Mean K", 18, "end", "bold")
-    label(952, 23, "Fewer", 18, "end", "bold")
-    for k in range(0, 100001, 20000):
-        x = pos(k)
-        line(x, 36, x, 203, "#ceced1" if k < 100000 else "#151515", 1 if k < 100000 else 1.7)
-        label(x, 227, f"{k // 1000}K" if k else "0", 17)
-    for i, row in enumerate(rows("matched_budget.csv")):
-        y = 62 + i * 56
-        label(8, y + 6, row["Species"], 19, "start")
-        label(169, y + 6, f"{int(row['Target hits']):,}", 19, "end")
-        mean = float(row["Mean K"])
-        parts.append(f'<rect x="195" y="{y-12}" width="554" height="24" fill="#e9edef"/>'
-                     f'<rect x="195" y="{y-12}" width="{pos(mean)-195}" height="24" fill="#629ec8"/>')
-        for seed, offset in zip((42, 43, 44), (0, -8, 8)):
-            x = pos(int(row[f"Seed {seed}"]))
-            parts.append(f'<circle cx="{x}" cy="{y+offset}" r="4.9" fill="white" '
-                         'stroke="#101010" stroke-width="1.8"/>')
-        label(843, y + 6, f"{mean:,.0f}", 19, "end")
-        label(952, y + 6, f"{float(row['Reduction (%)']):.1f}%", 19, "end", "bold")
-    line(195, 36, 195, 201)
-    line(195, 201, pos(100000), 201)
-    line(pos(100000), 36, pos(100000), 201)
-    label(472, 252, "Global screening budget (pairs)", 18)
-    return "".join(parts) + "</svg>"
 
 
 def screening():
@@ -140,16 +93,25 @@ if __name__ == "__main__":
         if "λ" not in diagram.getroot().itertext():
             raise SystemExit("Missing auxiliary loss coefficient in fig1.svg")
         print("Verified fig1.svg markup and loss coefficient")
-    for name, svg in (("fig2.svg", shortlist()), ("fig3.svg", screening())):
-        target = args.out / name
-        if args.check:
-            if target.read_text(encoding="utf-8").strip() != svg:
-                raise SystemExit(f"Mismatch in {name}")
-            print(f"Verified {name}")
+        budget_metrics.check((HERE / "fig2.svg").read_text(encoding="utf-8"))
+        print("Verified fig2.svg data and annotations across 8,200 budgets and three species")
+    else:
+        if __package__:
+            from .plot_budget import render
         else:
-            args.out.mkdir(exist_ok=True, parents=True)
-            target.write_text(svg, encoding="utf-8")
-            print(f"Wrote {name}")
+            from plot_budget import render
+        args.out.mkdir(exist_ok=True, parents=True)
+        (args.out / "fig2.svg").write_text(render(), encoding="utf-8", newline="\n")
+        print(f"Wrote {args.out / 'fig2.svg'}")
+    target = args.out / "fig3.svg"
+    svg = screening()
+    if args.check:
+        if target.read_text(encoding="utf-8").strip() != svg:
+            raise SystemExit("Mismatch in fig3.svg")
+        print("Verified fig3.svg")
+    else:
+        target.write_text(svg, encoding="utf-8", newline="\n")
+        print(f"Wrote {target}")
     if args.check:
         svg = (HERE / "fig4.svg").read_text(encoding="utf-8")
         ElementTree.fromstring(svg)

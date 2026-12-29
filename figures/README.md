@@ -2,19 +2,19 @@
 
 Run these commands from the repository root with Python 3.10 or later.
 The standard-library check parses Figure 1 and checks its loss coefficient,
-rebuilds Figures 2 and 3 in memory, and verifies the measurements, summary
-statistics and numerical annotations of Figure 4.
+rebuilds Figure 3 in memory, and verifies the measurements, summary
+statistics and numerical annotations of Figures 2 and 4.
 
 ```sh
 python figures/render.py --check
 ```
 
 To regenerate the plots from the bundled CSVs, run the following commands.
-Only Figure 4 needs NumPy and Matplotlib.
+Figures 2 and 4 need NumPy and Matplotlib.
 
 ```sh
-python figures/render.py
 python -m pip install -r figures/requirements.txt
+python figures/render.py
 python figures/plot_training.py
 ```
 
@@ -29,14 +29,35 @@ The same symmetric QK score ranks candidates during training and supports
 both retrieval tasks at inference. The matrix and shortlists are illustrative.
 The standalone SVG is the editable source for this diagram.
 
-## 2. Screening budgets at matched recovery
+## 2. Screening budget and recovery of known interactions
 
-![Matched shortlist lengths](fig2.svg)
+![Relative gain in human interaction recovery and shortlist lengths at matched recovery](fig2.svg)
 
-Within each species, the target is the largest external baseline hit count at
+**A.** At each human screening budget K, the reference B(K) is the highest
+hit count among the four external baselines. The curve shows
+`100 × (mean RunePPI hits − B(K)) / B(K)` in percent. Shading spans the
+minimum and maximum gains across three seeds. RaftPPI achieved the highest
+baseline hit count at 1K, Frozen ESM-2 at 5K, and LoGoPPI throughout the
+10K–10M range. The [source CSV](human_budget.csv) contains 8,200 integer
+budgets and tie-aware hit counts for all seven rankings. See
+[Table S1](../results/tables/table_S1.csv) for selected budgets.
+
+**B.** Within each species, the target is the largest external baseline hit count at
 100,000 pairs. The blue bars give the mean shortest RunePPI list length across
-three training seeds. Circles show individual seeds. See
+three training seeds. Circles show individual seeds. Reductions are relative
+to 100,000 pairs. See
 [Table S2](../results/tables/table_S2.csv) and [the source values](../results/matched_budget.csv).
+
+Run `python figures/plot_budget.py --check` for an exact SVG check using
+Arial, Matplotlib 3.10.8 and NumPy 2.2.6. Add `--archive /path/to/formal-results.zip`
+to also check the CSV against the original human rank intervals. With access
+to the [original archive](../results/README.md), regenerate both files in a
+new directory using the following command.
+
+```sh
+python figures/plot_budget.py --archive /path/to/formal-results.zip \
+    --csv-out runs/figure2/human_budget.csv --out runs/figure2/fig2.svg
+```
 
 ## 3. Human screening time and recovery
 
